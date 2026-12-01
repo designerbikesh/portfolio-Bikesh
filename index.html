@@ -1,258 +1,353 @@
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#171714">
-  <meta name="description" content="Explore our premium restaurant digital menu">
-
-  <title>The Restaurant | Digital Menu</title>
-
-  <link rel="stylesheet" href="style.css">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-</head>
-
-<body>
-
-<header class="header">
-  <a href="index.html" class="brand">
-    <span class="brand-icon">✦</span>
-    <span id="restaurantName">THE RESTAURANT</span>
-  </a>
-
-  <div class="header-right">
-    <span class="status"><i></i> DIGITAL MENU</span>
-    <a href="?admin=1" class="admin-link">Admin</a>
-  </div>
-</header>
-
-<!-- CUSTOMER MENU -->
-
-<main id="customerPage">
-
-  <section class="hero">
-    <div class="hero-content">
-      <span class="eyebrow">WELCOME TO OUR RESTAURANT</span>
-
-      <h1>Good Food.<br><span>Great Moments.</span></h1>
-
-      <p>Discover delicious dishes, freshly prepared for you.</p>
-
-      <div class="table-badge" id="tableBadge" hidden>
-        YOUR TABLE
-        <strong id="tableNumber"></strong>
-      </div>
-
-      <a href="#menu" class="hero-button">Explore Menu ↓</a>
-    </div>
-  </section>
-
-  <section class="menu-section" id="menu">
-
-    <div class="section-heading">
-      <div>
-        <span class="eyebrow">OUR SELECTION</span>
-        <h2>Explore Our Menu</h2>
-        <p>Discover something delicious today.</p>
-      </div>
-
-      <span id="menuCount">0 dishes</span>
-    </div>
-
-    <div class="search-box">
-      <span>⌕</span>
-      <input
-        type="search"
-        id="searchInput"
-        placeholder="Search your favourite food..."
-      >
-    </div>
-
-    <div class="categories" id="categories"></div>
-
-    <div class="menu-grid" id="menuGrid"></div>
-
-    <div class="empty-state" id="emptyState" hidden>
-      <span>🍽️</span>
-      <h3>No dishes found</h3>
-      <p>Try another search or category.</p>
-    </div>
-
-  </section>
-
-</main>
-
-<!-- ADMIN DASHBOARD -->
-
-<main class="admin-page" id="adminPage" hidden>
-
-  <div class="admin-heading">
-    <div>
-      <span class="eyebrow">RESTAURANT MANAGEMENT</span>
-      <h1>Admin Dashboard</h1>
-    </div>
-
-    <a href="index.html" class="back-link">← View Menu</a>
-  </div>
-
-  <!-- LOGIN -->
-
-  <section class="admin-card login-card" id="loginBox">
-    <h2>Administrator Login</h2>
-    <p>Enter your administrator PIN to continue.</p>
-
-    <form id="loginForm">
-      <input
-        type="password"
-        id="adminPin"
-        placeholder="Enter admin PIN"
-        required
-      >
-
-      <button class="primary-btn" type="submit">Login</button>
-    </form>
-
-    <p class="message" id="loginMessage"></p>
-  </section>
-
-  <!-- DASHBOARD CONTENT -->
-
-  <div id="dashboard" hidden>
-
-    <div class="dashboard-actions">
-      <h2>Overview</h2>
-      <button class="logout-btn" id="logoutBtn">Logout</button>
-    </div>
-
-    <div class="stats">
-      <div class="stat-card">
-        <span>Total Food Items</span>
-        <strong id="totalDishes">0</strong>
-      </div>
-
-      <div class="stat-card">
-        <span>Available Items</span>
-        <strong id="availableDishes">0</strong>
-      </div>
-    </div>
-
-    <!-- FOOD FORM -->
-
-    <section class="admin-card">
-
-      <h2 id="formTitle">Add New Food</h2>
-
-      <form id="foodForm">
-
-        <input type="hidden" id="editId">
-
-        <label>Food Name</label>
-        <input
-          type="text"
-          id="foodName"
-          placeholder="Chicken Momo"
-          required
-        >
-
-        <label>Category</label>
-        <input
-          type="text"
-          id="foodCategory"
-          placeholder="Momo, Pizza, Drinks..."
-          required
-        >
-
-        <label>Price (NPR)</label>
-        <input
-          type="number"
-          id="foodPrice"
-          min="0"
-          step="0.01"
-          placeholder="250"
-          required
-        >
-
-        <label>Food Image URL</label>
-        <input
-          type="url"
-          id="foodImage"
-          placeholder="https://example.com/food.jpg"
-        >
-
-        <label>Description</label>
-        <textarea
-          id="foodDescription"
-          placeholder="Describe your delicious food..."
-          required
-        ></textarea>
-
-        <label>Food Type</label>
-        <select id="foodType">
-          <option value="Veg">Vegetarian</option>
-          <option value="Non-Veg">Non-Vegetarian</option>
-        </select>
-
-        <label class="checkbox-label">
-          <input type="checkbox" id="foodAvailable" checked>
-          Available for customers
-        </label>
-
-        <div class="form-buttons">
-          <button class="primary-btn" type="submit">Save Food</button>
-          <button class="secondary-btn" type="button" id="cancelEdit" hidden>
-            Cancel
-          </button>
-        </div>
-
-      </form>
-
-      <p id="foodMessage" class="message"></p>
-
-    </section>
-
-    <!-- FOOD LIST -->
-
-    <section class="admin-card">
-      <h2>Manage Food Items</h2>
-      <div id="adminFoodList"></div>
-    </section>
-
-    <!-- QR GENERATOR -->
-
-    <section class="admin-card">
-      <h2>Table QR Generator</h2>
-
-      <p class="description">
-        Generate a separate QR code for every restaurant table.
-      </p>
-
-      <label>Number of Tables</label>
-      <input type="number" id="tableCount" min="1" max="100" value="10">
-
-      <button class="primary-btn" id="generateQR" type="button">
-        Generate QR Codes
-      </button>
-
-      <div class="qr-container" id="qrContainer"></div>
-
-    </section>
-
-  </div>
-
-</main>
-
-<footer>
-  <h3 id="footerName">THE RESTAURANT</h3>
-  <p>Made with care. Served with love.</p>
-  <small>© <span id="year"></span> All Rights Reserved.</small>
-</footer>
-
-<script src="script.js"></script>
-
-</body>
-</html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>YUWA STATION BOYS HOSTEL</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#142641"><meta name="description" content="YUWA STATION BOYS HOSTEL student portal and hostel management dashboard">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<style>
+:root{--navy:#142641;--blue:#2864db;--orange:#f47b20;--bg:#f4f7fb;--line:#e1e7ef;--muted:#718096}*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,Arial,sans-serif;color:#1c2a3e}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:235px 1fr}.side{background:var(--navy);color:white;padding:20px 14px;display:flex;flex-direction:column;gap:20px}.brand{display:flex;align-items:center;gap:10px;padding:8px}.logo{width:40px;height:40px;border-radius:11px;background:var(--orange);display:grid;place-items:center;font-weight:900;font-size:20px}.brand b{font-size:14px}.brand small{display:block;color:#9db1cc;font-size:9px;letter-spacing:.14em;margin-top:4px}.navlabel{color:#7f97b7;font-size:10px;padding:0 10px}.nav button{display:block;width:100%;border:0;background:transparent;color:#c6d2e2;padding:12px;border-radius:9px;text-align:left;margin:3px 0}.nav button.active,.nav button:hover{background:#ffffff16;color:white;border-left:3px solid var(--orange)}.sidefoot{margin-top:auto;font-size:11px;color:#a8bbd4;line-height:1.6;padding:12px;border:1px solid #ffffff20;border-radius:10px}.main{min-width:0}.top{height:66px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 26px;position:sticky;top:0}.top h2{font-size:16px;margin:0}.content{padding:24px;max-width:1400px;margin:auto}.page{display:none}.page.active{display:block}.welcome{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}.welcome h2{margin:0 0 6px;font-size:22px}.welcome p{margin:0;color:var(--muted);font-size:13px}.btn{border:0;border-radius:8px;padding:10px 14px;font-size:12px;font-weight:700}.primary{background:var(--blue);color:white}.orange{background:var(--orange);color:white}.light{background:#edf2f8;color:#33445b}.danger{background:#ffe8e8;color:#b42323}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}.stat,.panel{background:white;border:1px solid var(--line);border-radius:13px;padding:18px}.stat small{color:var(--muted);font-size:11px}.stat strong{display:block;font-size:27px;margin:9px 0}.panel{margin-bottom:17px}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.panelhead h3{font-size:14px;margin:0}.toolbar{display:flex;gap:8px;flex-wrap:wrap}.toolbar input,.toolbar select{padding:9px;border:1px solid var(--line);border-radius:8px;font-size:12px}table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;padding:11px;background:#f7f9fc;color:#68768c;font-size:10px}td{padding:11px;border-bottom:1px solid #edf1f5}.tablewrap{overflow:auto}.badge{background:#e7f6ee;color:#158257;padding:4px 8px;border-radius:20px;font-size:10px}.pending{background:#fff1da;color:#995b05}.actions{display:flex;gap:4px}.small{border:0;background:#edf2f8;padding:6px 8px;border-radius:6px;font-size:10px}.empty{text-align:center;padding:30px;color:#8491a5}.section{font-size:12px;font-weight:800;margin:18px 0 12px;padding:10px 0;border-bottom:1px solid var(--line)}.section:before{content:'';display:inline-block;width:4px;height:16px;background:var(--orange);margin-right:8px;vertical-align:middle}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.field{display:flex;flex-direction:column;gap:5px}.field.wide{grid-column:span 2}.field.full{grid-column:1/-1}.field label{font-size:11px;color:#617087;font-weight:600}.field input,.field select,.field textarea{width:100%;padding:10px;border:1px solid #dce4ee;border-radius:8px;font-size:12px;background:#fff}.field textarea{min-height:70px}.food{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;padding:8px}.formfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}.photo{width:92px;height:112px;border:1px dashed #bbc8d8;border-radius:8px;display:grid;place-items:center;color:#8492a6;font-size:11px;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover}.photoarea{display:flex;gap:15px;align-items:center;margin-bottom:15px}.notice{padding:12px;background:#fff7e9;border:1px solid #ffdfb2;color:#88551b;border-radius:9px;font-size:11px;line-height:1.5;margin-top:14px}.modal{display:none;position:fixed;inset:0;background:#101f3d88;z-index:50;align-items:center;justify-content:center;padding:16px}.modal.open{display:flex}.modalbox{background:white;border-radius:14px;padding:20px;max-width:850px;width:100%;max-height:90vh;overflow:auto}.modalhead{display:flex;justify-content:space-between;margin-bottom:12px}.modalhead button{border:0;padding:8px;border-radius:7px}.toast{position:fixed;bottom:18px;right:18px;background:#162a47;color:white;padding:12px;border-radius:9px;display:none}.hide{display:none}
+.signature-pad-wrap{border:1px solid #dce4ee;border-radius:10px;padding:10px;background:#fff}
+#signaturePad{display:block;width:100%;height:150px;border:1px dashed #9aa9bc;border-radius:8px;background:#fff;touch-action:none}
+.signature-pad-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;color:#748399;font-size:11px}
+
+ .nepal-clock{text-align:right;line-height:1.25;display:flex;flex-direction:column;align-items:flex-end;gap:4px;padding:9px 15px;border-radius:16px;background:linear-gradient(135deg,#142641 0%,#203e68 100%);border:1px solid #34547c;box-shadow:0 5px 16px rgba(20,38,65,.16),inset 0 1px 0 rgba(255,255,255,.12);min-width:190px;position:relative;overflow:hidden}
+.clock-time{font-size:18px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.clock-date{font-size:12px;font-weight:750;color:#ffd38c}
+.clock-day{font-size:10px;color:#c1d2e7;letter-spacing:.02em}
+@media(max-width:550px){.top{height:auto;min-height:66px;gap:8px;padding:8px 12px}.top h2{font-size:14px}.nepal-clock{min-width:0;padding:7px 10px;border-radius:13px;gap:3px}.clock-time{font-size:14px}.clock-date{font-size:10px}.clock-day{font-size:9px}}
+@media(max-width:550px){.signature-pad-actions{align-items:flex-start;flex-direction:column}}
+
+@media(max-width:850px){.app{grid-template-columns:1fr}.side{padding:12px}.nav{display:flex;flex-wrap:wrap}.navlabel,.sidefoot{display:none}.nav button{width:auto;padding:9px;font-size:11px}.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:repeat(2,1fr)}.top{padding:0 15px}.content{padding:15px}}
+@media(max-width:550px){.grid{grid-template-columns:1fr}.field.wide,.field.full{grid-column:auto}.welcome{align-items:flex-start;flex-direction:column}.panel{padding:13px}.table{min-width:720px}}
+@media print{.side,.top,.content>.page:not(#admission),.formfoot,.notice{display:none!important}.app{display:block}#admission{display:block!important}.panel{border:0;padding:0}.field input,.field select,.field textarea{border:1px solid #888}}
+
+/* Responsive layout refinement */
+@media(max-width:1024px){.app{grid-template-columns:205px minmax(0,1fr)}.content{padding:18px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.field.wide{grid-column:span 2}.top{padding-inline:18px}.nepal-clock{min-width:175px}}
+@media(max-width:850px){.app{grid-template-columns:minmax(0,1fr)}.side{gap:10px;padding:10px 12px}.brand{padding:4px 2px}.nav{display:flex;gap:5px;align-items:center;flex-wrap:wrap}.nav button{flex:1 1 auto;width:auto;margin:0;text-align:center;padding:10px 8px;border-left:0!important}.nav button.active{border-bottom:3px solid var(--orange);border-radius:8px}.top{height:auto;min-height:70px;position:sticky;padding:10px 14px;gap:12px}.content{padding:14px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.panelhead{flex-wrap:wrap}.toolbar{width:100%}.toolbar input{flex:1 1 180px;min-width:0}}
+@media(max-width:600px){body{font-size:14px}.top{align-items:center;flex-wrap:wrap;justify-content:space-between;padding:10px;gap:8px}.top h2{font-size:15px;flex:1 1 100%;line-height:1.2}.nepal-clock{width:auto;max-width:100%;min-width:0;align-items:center;text-align:center;margin-left:auto;padding:8px 12px;border-radius:14px;gap:3px}.clock-time{font-size:clamp(15px,4.5vw,19px)}.clock-date{font-size:clamp(10px,3vw,12px);white-space:normal}.clock-day{font-size:10px}.side{padding:9px}.brand b{font-size:13px}.nav button{font-size:11px;padding:9px 6px}.content{padding:10px}.panel,.stat{padding:12px;border-radius:11px}.grid{grid-template-columns:minmax(0,1fr);gap:10px}.field.wide,.field.full{grid-column:auto}.field input,.field select,.field textarea{min-height:42px;font-size:14px;padding:10px}.field label{font-size:12px}.photoarea{align-items:flex-start;flex-wrap:wrap}.photoarea .field{flex:1 1 180px;min-width:0}.photo{flex:0 0 84px;width:84px;height:104px}.formfoot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.formfoot button{width:100%;min-height:42px}.formfoot button[type=submit]{grid-column:1/-1}.welcome{gap:10px}.welcome h2{font-size:19px}.welcome .btn{width:100%}.stats{gap:8px}.stat strong{font-size:23px}.panelhead{align-items:flex-start}.toolbar input,.toolbar select{width:100%;min-height:40px}.toolbar button{flex:1 1 auto}.tablewrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.tablewrap table{min-width:680px}.modal{padding:8px}.modalbox{padding:13px;max-height:94vh}.signature-pad-wrap{padding:7px}#signaturePad{height:135px}.signature-pad-actions button{min-height:38px}}
+@media(max-width:380px){.nav button{flex:1 1 30%;font-size:10px}.nepal-clock{width:100%;margin:0}.top h2{text-align:center}.formfoot{grid-template-columns:1fr}.formfoot button[type=submit]{grid-column:auto}.stats{grid-template-columns:1fr 1fr}}
+.room-availability{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.room-card{border:1px solid var(--line);border-radius:11px;padding:12px;background:#f8fafc}.room-card.full{background:#fff3f3;border-color:#ffd0d0}.room-card .room-name{font-weight:800;font-size:13px}.room-card .room-sub{font-size:11px;color:var(--muted);margin-top:5px}.room-card .room-vacant{font-size:12px;font-weight:700;color:#13865b;margin-top:7px}.room-card.full .room-vacant{color:#b42323}.room-summary{border-color:#cce8db;background:#f3fbf7}.room-summary strong{color:#13865b}.room-availability:empty:after{content:"Room details will appear here.";color:var(--muted);font-size:12px}@media(max-width:850px){.room-availability{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.room-availability{grid-template-columns:1fr}.room-card{display:flex;align-items:center;justify-content:space-between;gap:8px}.room-card .room-sub{margin-top:0}.room-card .room-vacant{margin-top:0;text-align:right}}
+
+.food-hero{display:flex;align-items:center;gap:16px;padding:22px;border-radius:18px;background:linear-gradient(120deg,#132b4a,#2563a5);color:#fff;margin-bottom:18px;box-shadow:0 10px 24px #15365b22}.food-hero-icon{width:58px;height:58px;border-radius:16px;background:#ffffff1b;display:grid;place-items:center;font-size:30px}.food-kicker{font-size:10px;letter-spacing:.16em;color:#ffd39b;font-weight:800}.food-hero h1{font-size:clamp(16px,2.4vw,23px);margin:5px 0}.food-hero p{margin:0;color:#d3e2f3;font-size:13px}.food-print{margin-left:auto;background:#fff;color:#173452}.food-table-panel{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 5px 18px #162e4b08}.food-table-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.food-table-title h2{margin:0;font-size:18px}.food-table-title p{margin:5px 0 0;color:var(--muted);font-size:12px}.food-week-chip{font-size:10px;font-weight:800;color:#2464c7;background:#eaf2ff;padding:8px 11px;border-radius:20px;white-space:nowrap}.food-table{min-width:650px}.food-table th{background:#142c4b;color:#fff;font-size:11px;padding:13px}.food-table td{font-size:13px;padding:14px 12px}.food-table tbody tr:nth-child(even){background:#f7f9fc}.food-table tbody tr:hover{background:#fff6ed}.day-pill{display:inline-block;font-weight:750;color:#18395e;background:#e9f1fb;padding:7px 10px;border-radius:8px;white-space:nowrap}.food-extras-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}.food-extra{padding:17px;background:white;border:1px solid var(--line);border-radius:14px;display:grid;grid-template-columns:42px 1fr;gap:5px 10px;align-items:center}.extra-icon{grid-row:span 2;width:40px;height:40px;background:#fff4e7;border-radius:12px;display:grid;place-items:center;font-size:22px}.food-extra h3{margin:0;font-size:14px}.food-extra p{margin:0;color:#637187;font-size:12px;line-height:1.65}.fish-note{margin-top:14px;padding:13px 16px;background:#e8f8ff;border:1px solid #b8e8fa;border-radius:12px;color:#165879;font-size:13px}@media(max-width:600px){.food-hero{padding:14px;gap:10px;flex-wrap:wrap}.food-hero-icon{width:45px;height:45px;font-size:24px}.food-hero h1{font-size:15px}.food-print{margin:0;width:100%}.food-table-panel{padding:12px}.food-table-title{align-items:flex-start;flex-direction:column}.food-extras-grid{grid-template-columns:1fr}.food-table td{padding:10px}}
+@media print{body.food-printing *{visibility:hidden!important}body.food-printing #foodRoutine,body.food-printing #foodRoutine *{visibility:visible!important}body.food-printing #foodRoutine{position:absolute;inset:0;width:100%;padding:10px}body.food-printing .food-hero{background:#16365d!important;color:white!important;print-color-adjust:exact}.food-printing .food-print{display:none}.food-table{min-width:0}.food-table th{print-color-adjust:exact}}
+
+/* Food routine responsive table + today's row */
+.food-table-scroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px;padding:5px 3px 12px}.food-table td[data-label^="Lunch"],.food-table td[data-label^="Khaja"],.food-table td[data-label^="Dinner"]{vertical-align:middle}
+.food-table th small{display:block;font-size:9px;font-weight:600;opacity:.78;margin-top:4px;white-space:nowrap}.food-table tbody tr.today-row{background:#b7ff35!important;box-shadow:0 8px 20px #8be00055,inset 0 0 0 2px #78d900;transform:translateY(-3px);position:relative;z-index:2;animation:todayFloat 2.8s ease-in-out infinite}.food-table tbody tr.today-row td{font-weight:800;color:#203b08}.food-table tbody tr.today-row .day-pill{background:#3b7c00;color:#fff;box-shadow:0 4px 12px #3b7c0040}.food-table tbody tr.today-row td:first-child{border-radius:12px 0 0 12px}.food-table tbody tr.today-row td:last-child{border-radius:0 12px 12px 0}@keyframes todayFloat{0%,100%{transform:translateY(-2px);box-shadow:0 6px 16px #8be00044,inset 0 0 0 2px #78d900}50%{transform:translateY(-5px);box-shadow:0 12px 24px #8be00066,inset 0 0 0 2px #78d900}}
+.today-tag{display:inline-flex;align-items:center;gap:4px;margin-left:6px;padding:3px 7px;border-radius:20px;background:#f47b20;color:white;font-size:9px;font-weight:900;vertical-align:middle}
+@media(max-width:620px){.food-table{min-width:0;width:100%;border-collapse:separate;border-spacing:0 9px}.food-table thead{display:none}.food-table tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:0;background:#f8fafc!important;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;margin-bottom:10px;box-shadow:0 2px 7px #122b4508}.food-table tbody tr td{display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:11px 12px;border-bottom:1px solid #e8edf3;font-size:13px;min-width:0;overflow-wrap:anywhere}.food-table tbody tr td:before{content:attr(data-label);font-size:9px;text-transform:uppercase;letter-spacing:.09em;color:#728198;font-weight:850}.food-table tbody tr td:first-child{grid-column:1/-1;background:#eef4fb;border-bottom:1px solid #dce6f2}.food-table tbody tr td:last-child,.food-table tbody tr td:nth-last-child(2){border-bottom:0}.food-table tbody tr.today-row{background:#b7ff35!important;border:2px solid #78d900;box-shadow:0 9px 20px #8be00055;transform:none;animation:todayFloatMobile 2.8s ease-in-out infinite}.food-table tbody tr.today-row td{background:#b7ff35!important;color:#203b08}.food-table tbody tr.today-row td:first-child{background:#a4ef20!important}.food-table tbody tr.today-row td:before{color:#3b7c00}@keyframes todayFloatMobile{0%,100%{transform:translateY(-1px)}50%{transform:translateY(-4px)}}.food-table-scroll{overflow:visible}.day-pill{white-space:normal}.today-tag{margin:3px 0 0}}
+
+
+/* Student portal, secure sign-in gate and PWA controls */
+#studentPortal{position:fixed;inset:0;z-index:1000;background:#f3f6fb;overflow:auto;display:none;color:#172a43;font-family:Inter,Arial,sans-serif}
+#studentPortal.show{display:block}.sp-wrap{max-width:1050px;margin:auto;padding:22px}.sp-head{background:linear-gradient(120deg,#142641,#2864db);color:#fff;padding:22px;border-radius:18px;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.sp-head h1{font-size:22px;margin:0 0 5px}.sp-head p{margin:0;color:#d6e5fa;font-size:12px}.sp-card{background:#fff;border:1px solid #e1e7ef;border-radius:14px;padding:18px;margin-top:15px}.sp-tabs{display:flex;gap:8px;margin:15px 0}.sp-tabs button{border:0;border-radius:8px;padding:10px 15px;background:#eaf0f8;font-weight:700}.sp-tabs button.active{background:#2864db;color:#fff}.sp-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.sp-form label{font-size:11px;color:#617087;font-weight:700;display:block;margin-bottom:5px}.sp-form input,.sp-form select{width:100%;padding:11px;border:1px solid #dce4ee;border-radius:8px;font:inherit;font-size:13px}.sp-form .wide{grid-column:1/-1}.sp-btn{border:0;border-radius:8px;background:#2864db;color:#fff;padding:11px 16px;font-weight:800;cursor:pointer}.sp-btn.secondary{background:#edf2f8;color:#253b58}.sp-note{font-size:12px;color:#6b7b91;line-height:1.6}.sp-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.sp-stat{padding:14px;border-radius:12px;background:#f4f7fb}.sp-stat small{display:block;color:#738197}.sp-stat b{display:block;margin-top:6px;font-size:17px}.sp-meal{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.sp-meal div{background:#f6f8fc;padding:14px;border-radius:10px}.sp-meal small{color:#738197}.sp-meal b{display:block;margin-top:6px}.sp-status{display:inline-block;padding:5px 10px;border-radius:20px;background:#fff1da;color:#995b05;font-size:11px;font-weight:800}.sp-status.approved{background:#e7f6ee;color:#158257}
+#adminAuthGate{position:fixed;inset:0;z-index:900;background:#142641ee;display:none;align-items:center;justify-content:center;padding:18px}#adminAuthGate.show{display:flex}.authbox{width:min(420px,100%);background:white;border-radius:16px;padding:24px}.authbox h2{margin:0 0 7px}.authbox p{font-size:12px;color:#718096;line-height:1.5}.authbox label{display:block;font-size:11px;font-weight:700;margin:12px 0 5px}.authbox input{width:100%;padding:12px;border:1px solid #dce4ee;border-radius:8px}.authbox button{margin-top:14px;width:100%}
+@media(max-width:650px){.sp-wrap{padding:10px}.sp-head{padding:17px}.sp-head h1{font-size:18px}.sp-form{grid-template-columns:1fr}.sp-form .wide{grid-column:auto}.sp-stats{grid-template-columns:1fr 1fr}.sp-meal{grid-template-columns:1fr}.sp-card{padding:13px}}
+</style></head><body><div class="app"><aside class="side"><div class="brand"><div class="logo">H</div><div><b>HOSTEL MANAGER</b><small>ADMIN PORTAL</small></div></div><nav class="nav"><div class="navlabel">MENU</div><button class="active" data-page="dashboard">▦ Dashboard</button><button data-page="students">♙ Students</button><button data-page="admission">＋ New Admission</button><button data-page="rooms">▤ Rooms</button><button data-page="foodRoutine">🍽 Food Routine</button><button data-page="settings">⚙ Settings</button></nav><div class="sidefoot">Hostel Admission & Records<br><span style="color:#ffad68">Demo · Browser storage</span></div></aside><main class="main"><header class="top"><h2 id="title">Dashboard</h2><button id="installAppBtn" class="btn primary" style="margin-left:auto;margin-right:12px;display:none">＋ Install App</button><div class="nepal-clock" aria-live="polite"><div class="clock-time" id="npTime">--:--:--</div><div class="clock-date" id="npDate">नेपाली मिति लोड हुँदैछ...</div><div class="clock-day" id="npDay">नेपाल समय (NPT)</div></div></header><div class="content">
+<section class="page active" id="dashboard"><div class="welcome"><div><h2>Welcome to Hostel Manager 👋</h2><p>Admission overview and student records.</p></div><button class="btn orange" onclick="newStudent()">＋ Register Student</button></div><div class="panel" id="universalQrPanel"><div class="panelhead"><div><h3>Universal Student Portal QR</h3><small style="color:var(--muted)">One QR code for all students · Scan to open admission and student login</small></div><button class="btn light" onclick="downloadStudentQR()">Download QR</button></div><div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap"><div id="adminStudentQr" style="width:170px;height:170px;display:grid;place-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px">Preparing QR…</div><div style="min-width:220px;flex:1"><b>Student portal link</b><p id="studentPortalUrl" style="font-size:12px;overflow-wrap:anywhere;color:#2864db"></p><p style="font-size:11px;color:var(--muted)">Print this QR and place it at the hostel entrance or reception. Every student scans the same code on a phone, tablet or laptop.</p><button class="btn primary" onclick="copyStudentPortalLink()">Copy Student Portal Link</button></div></div></div><div class="stats"><div class="stat"><small>TOTAL STUDENTS</small><strong id="total">0</strong></div><div class="stat"><small>ADMITTED</small><strong id="admitted">0</strong></div><div class="stat"><small>ROOMS</small><strong id="roomcount">0</strong></div><div class="stat"><small>THIS MONTH</small><strong id="monthly">0</strong></div><div class="stat room-summary"><small>AVAILABLE BEDS</small><strong id="bedsRemain">0</strong></div><div class="stat room-summary"><small>AVAILABLE ROOMS</small><strong id="roomsRemain">0</strong></div></div><div class="panel" id="roomAvailabilityPanel"><div class="panelhead"><h3>Room Availability</h3><button class="btn light" onclick="page('rooms')">Manage rooms →</button></div><div id="roomAvailability" class="room-availability"></div></div><div class="panel"><div class="panelhead"><h3>Recent Student Registrations</h3><button class="btn light" onclick="page('students')">View all →</button></div><div class="tablewrap"><table><thead><tr><th>Student</th><th>Contact</th><th>Institute</th><th>Admission Date</th><th>Status</th><th>Actions</th></tr></thead><tbody id="recent"></tbody></table></div></div></section>
+<section class="page" id="students"><div class="welcome"><div><h2>Student Records</h2><p>Search, edit, view and print student applications.</p></div><button class="btn orange" onclick="newStudent()">＋ Add Student</button></div><div class="panel"><div class="panelhead"><h3>All Students</h3><div class="toolbar"><input id="search" placeholder="Search name, phone, institute"><select id="filter"><option value="">All status</option><option>Admitted</option><option>Pending</option><option>Left</option></select><button class="btn light" onclick="csv()">Export CSV</button></div></div><div class="tablewrap"><table><thead><tr><th>Name</th><th>Phone</th><th>Institute</th><th>Study Level</th><th>Room</th><th>Status</th><th>Actions</th></tr></thead><tbody id="records"></tbody></table></div></div></section>
+<section class="page" id="admission"><div class="panel"><h2 id="formTitle" style="font-size:21px;margin:0 0 5px">Student Admission Form</h2><p style="font-size:12px;color:var(--muted);margin:0">Digital version of the hostel application form.</p><form id="form"><input type="hidden" id="id"><div class="section">Student's Profile</div><div class="photoarea"><div class="photo" id="preview">Photo</div><div class="field"><label>Upload Photo (optional)</label><input type="file" id="photo" accept="image/*"><small style="color:#8190a5">Demo photo limit: 900 KB</small></div></div><div class="grid">
+<div class="field"><label>Student Name (English) *</label><input id="name" required></div><div class="field"><label>Student Name (Nepali) <small style="font-weight:normal;color:#718096">(auto-converted; editable)</small></label><input id="nameNepali" placeholder="Automatically converts from English"></div><div class="field"><label>Date of Birth</label><input id="dob" type="date"></div><div class="field"><label>Contact Number *</label><input id="phone" required type="tel"></div><div class="field"><label>Email</label><input id="email" type="email"></div><div class="field"><label>District</label><input id="district"></div><div class="field"><label>Municipality</label><input id="municipality"></div><div class="field"><label>Ward No.</label><input id="ward"></div><div class="field wide"><label>Street / Tole / Chowk</label><input id="street"></div><div class="field full"><label>Citizenship No. / Issue Date / Place</label><input id="citizenship"></div><div class="field wide"><label>Educational Institute</label><input id="institute"></div><div class="field"><label>Class / Time</label><input id="classTime"></div><div class="field"><label>Level of Study</label><input id="studyLevel"></div><div class="field"><label>Duration of Stay</label><input id="duration"></div><div class="field"><label>Blood Group</label><select id="blood"><option value="">Choose</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option><option>Unknown</option></select></div><div class="field full"><label>Food Preference</label><div class="food"><label><input type="radio" name="food" value="Vegetarian"> Vegetarian</label><label><input type="radio" name="food" value="Only Egg"> Only Egg</label><label><input type="radio" name="food" value="Non-vegetarian"> Non-vegetarian</label></div></div><div class="field full"><label>Medical details (if any)</label><textarea id="medical"></textarea></div></div>
+<div class="section">Guardian's Profile</div><div class="grid"><div class="field"><label>Father's Name</label><input id="father"></div><div class="field"><label>Father Contact</label><input id="fatherPhone"></div><div class="field"><label>Father Occupation</label><input id="fatherOccupation"></div><div class="field"><label>Mother's Name</label><input id="mother"></div><div class="field"><label>Mother Contact</label><input id="motherPhone"></div><div class="field"><label>Mother Occupation</label><input id="motherOccupation"></div><div class="field wide"><label>Local Guardian</label><input id="guardian"></div><div class="field"><label>Guardian Address</label><input id="guardianAddress"></div><div class="field"><label>Guardian Contact</label><input id="guardianPhone"></div><div class="field"><label>Guardian Occupation</label><input id="guardianOccupation"></div><div class="field"><label>Relation</label><input id="guardianRelation"></div></div>
+<div class="section">Office Details</div><div class="grid"><div class="field"><label>Booking Date</label><input id="bookingDate" type="date"></div><div class="field"><label>Room Number / Seater</label><select id="room"><option value="">Select available room</option></select><small id="roomHint" style="color:var(--muted)">Only rooms with vacant beds are listed.</small></div><div class="field"><label>Monthly Fee (NPR)</label><input id="fee" type="number" min="0"></div><div class="field"><label>Admission Date</label><input id="admissionDate" type="date"></div><div class="field"><label>Status</label><select id="status"><option>Pending</option><option>Admitted</option><option>Left</option></select></div><div class="field"><label>Approved By</label><input id="approvedBy"></div></div><p style="font-size:12px"><label><input type="checkbox" id="declaration"> Applicant agrees to hostel rules and regulations.</label></p>
+<div class="section">Student's Digital Signature</div>
+<div class="signature-pad-wrap"><canvas id="signaturePad" width="700" height="180" aria-label="Draw student signature"></canvas>
+<div class="signature-pad-actions"><small>Draw your signature using mouse, touch, or stylus.</small><button type="button" class="btn light" onclick="clearSignature()">Clear Signature</button></div></div>
+<div class="formfoot"><button type="button" class="btn light" onclick="clearForm()">Clear</button><button type="button" class="btn light" onclick="window.print()">Print Form</button><button type="submit" class="btn primary">Save Record</button></div></form></div></section>
+<section class="page" id="rooms"><div class="welcome"><div><h2>Room Management</h2><p>Set room capacities and track admitted students.</p></div></div><div class="panel"><h3>Add Room</h3><form id="roomForm" class="toolbar"><input id="roomName" placeholder="Room name / number" required><input id="capacity" type="number" min="1" placeholder="Capacity" required><select id="roomType"><option>Standard</option><option>Shared</option><option>Private</option></select><button class="btn primary">Add Room</button></form></div><div class="panel"><h3>Room List</h3><div class="tablewrap"><table><thead><tr><th>Room</th><th>Type</th><th>Capacity</th><th>Occupied</th><th>Vacant</th><th>Action</th></tr></thead><tbody id="roomRows"></tbody></table></div></div></section>
+<section class="page" id="foodRoutine"><div class="food-hero"><div class="food-hero-icon">🍽️</div><div><span class="food-kicker">WEEKLY MEAL PLAN</span><h1 id="foodHostelName">YUWA STATION BOYS HOSTEL</h1><p>Food Routine · Weekly menu</p></div><button class="btn food-print" onclick="printFoodRoutine()">🖨 Print Menu</button></div><div class="food-table-panel"><div class="food-table-title"><div><h2>Weekly Food Routine</h2><p>Balanced weekly menu for hostel residents</p></div><span class="food-week-chip">7 DAYS · 3 MEALS</span></div><div class="food-table-scroll"><table class="food-table"><thead><tr><th>Day</th><th>Lunch <small>10:00 AM – 11:00 AM</small></th><th>Khaja <small>3:00 PM – 4:00 PM</small></th><th>Dinner <small>7:30 PM – 8:30 PM</small></th></tr></thead><tbody><tr data-weekday="0"><td data-label="Day"><span class="day-pill">Sunday</span></td><td data-label="Lunch · 10:00 AM – 11:00 AM">Lauka</td><td data-label="Khaja · 3:00 PM – 4:00 PM">Chowmien</td><td data-label="Dinner · 7:30 PM – 8:30 PM">Mix gedagudi</td></tr><tr data-weekday="1"><td data-label="Day"><span class="day-pill">Monday</span></td><td data-label="Lunch · 10:00 AM – 11:00 AM">Kauli</td><td data-label="Khaja · 3:00 PM – 4:00 PM">Purichola / rotibhujia</td><td data-label="Dinner · 7:30 PM – 8:30 PM">Egg curry</td></tr><tr data-weekday="2"><td data-label="Day"><span class="day-pill">Tuesday</span></td><td data-label="Lunch · 10:00 AM – 11:00 AM">Banda</td><td data-label="Khaja · 3:00 PM – 4:00 PM">Chana</td><td data-label="Dinner · 7:30 PM – 8:30 PM">Soyabean</td></tr><tr data-weekday="3"><td data-label="Day"><span class="day-pill">Wednesday</span></td><td data-label="Lunch · 10:00 AM – 11:00 AM">Saag</td><td data-label="Khaja · 3:00 PM – 4:00 PM">Chatpate</td><td data-label="Dinner · 7:30 PM – 8:30 PM">Maasu</td></tr><tr data-weekday="4"><td data-label="Day"><span class="day-pill">Thursday</span></td><td data-label="Lunch · 10:00 AM – 11:00 AM">Bhindi / karela</td><td data-label="Khaja · 3:00 PM – 4:00 PM">Bread / popcorn</td><td data-label="Dinner · 7:30 PM – 8:30 PM">Chana</td></tr><tr data-weekday="5"><td data-label="Day"><span class="day-pill">Friday</span></td><td data-label="Lunch · 10:00 AM – 11:00 AM">Green peas</td><td data-label="Khaja · 3:00 PM – 4:00 PM">Pakoda / chop / taruwa</td><td data-label="Dinner · 7:30 PM – 8:30 PM">Omelete &amp; alu choka</td></tr><tr data-weekday="6"><td data-label="Day"><span class="day-pill">Saturday</span></td><td data-label="Lunch · 10:00 AM – 11:00 AM">Alu bhujia</td><td data-label="Khaja · 3:00 PM – 4:00 PM">Chowchow</td><td data-label="Dinner · 7:30 PM – 8:30 PM">Maasu</td></tr></tbody></table></div></div><div class="panel" id="menuEditorPanel"><div class="panelhead"><div><h3>Daily Menu Editor</h3><small style="color:var(--muted)">Changes publish to the student portal instantly.</small></div><button class="btn primary" onclick="publishFoodMenu()">Publish Menu</button></div><div id="menuEditor" class="grid"></div></div><div class="food-extras-grid"><div class="food-extra"><div class="extra-icon">🍮</div><h3>Optional Khaja</h3><p>Suji halwa · Chiura chatpate · Fried rice · Kheer · Anda chiura</p></div><div class="food-extra"><div class="extra-icon">🥗</div><h3>Optional Sabji</h3><p>Gundruk jhol · Bodi · Mushroom · Broccoli · Ghiroula</p></div></div><div class="fish-note">🐟 <b>Special:</b> Fish curry served once a month.</div></section><section class="page" id="settings"><div class="welcome"><div><h2>Settings</h2><p>Hostel details for printable applications.</p></div></div><div class="panel"><form id="settingsForm" class="grid"><div class="field"><label>Hostel Name</label><input id="hostelName" value="YUWA STATION BOYS HOSTEL"></div><div class="field"><label>Address</label><input id="hostelAddress" value="Subidhanagar-32, Tinkune, Kathmandu"></div><div class="field"><label>Phone</label><input id="hostelPhone" value="9825942912, 9825942909"></div><div class="field"><label>Email</label><input id="hostelEmail"></div><div class="field full"><button class="btn primary">Save Settings</button></div></form><div class="notice">Demo app stores records only in this browser (localStorage). Before using real student data, add secure login, database access rules, backups, encryption, and privacy controls.</div><button class="btn danger" style="margin-top:14px" onclick="wipe()">Delete demo records</button></div></section>
+</div></main></div><div id="adminAuthGate"><div class="authbox"><div style="font-size:30px">🔐</div><h2>Admin Sign In</h2><p>Only authorised hostel administrators can access student records and management tools.</p><form id="adminLoginForm"><label>Admin email</label><input id="adminEmail" type="email" required autocomplete="username"><label>Password</label><input id="adminPassword" type="password" required autocomplete="current-password"><button class="btn primary" type="submit">Sign in to Dashboard</button></form><p id="adminAuthMessage" role="status"></p></div></div>
+<div id="studentPortal"><div class="sp-wrap"><header class="sp-head"><div><h1 id="spHostelName">YUWA STATION BOYS HOSTEL</h1><p>Student Portal · Admission · Personal Profile · Daily Food Menu</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="sp-btn secondary" id="spInstall" style="display:none">Install App</button><button class="sp-btn secondary" id="spHome">Main Website</button><button class="sp-btn" id="spLogout" style="display:none">Logout</button></div></header>
+<section id="spAuthView" class="sp-card"><h2 style="margin:0">Welcome to Student Portal</h2><p class="sp-note">Create your account with your own email and password. Your student profile will be generated automatically from your admission details. Your admission remains pending until the hostel admin approves it.</p><div class="sp-tabs"><button id="spLoginTab" class="active" type="button">Student Login</button><button id="spRegisterTab" type="button">New Admission</button></div>
+<form id="spLoginForm" class="sp-form"><div class="wide"><label>Email address</label><input id="spLoginEmail" type="email" required autocomplete="username"></div><div class="wide"><label>Password</label><input id="spLoginPassword" type="password" required autocomplete="current-password"></div><div class="wide"><button class="sp-btn" type="submit">Login to Student Portal</button></div></form>
+<form id="spRegisterForm" class="sp-form" style="display:none"><div><label>Student full name *</label><input id="spName" required></div><div><label>Phone number *</label><input id="spPhone" required type="tel"></div><div><label>Email address *</label><input id="spEmail" required type="email" autocomplete="email"></div><div><label>Create password *</label><input id="spPassword" required type="password" minlength="8" autocomplete="new-password"></div><div><label>Date of birth</label><input id="spDob" type="date"></div><div><label>Institute / School</label><input id="spInstitute"></div><div><label>Class / Time</label><input id="spClassTime"></div><div><label>Class / Study level</label><input id="spStudy"></div><div><label>Duration of stay</label><input id="spDuration"></div><div><label>Blood group</label><select id="spBlood"><option value="">Choose</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option><option>Unknown</option></select></div><div><label>Food preference</label><select id="spFood"><option>Vegetarian</option><option>Only Egg</option><option>Non-vegetarian</option></select></div><div><label>District</label><input id="spDistrict"></div><div><label>Municipality</label><input id="spMunicipality"></div><div><label>Ward number</label><input id="spWard"></div><div class="wide"><label>Street / Tole / Chowk</label><input id="spAddress"></div><div><label>Citizenship number / issue details</label><input id="spCitizenship"></div><div><label>Medical details (if any)</label><input id="spMedical"></div><div><label>Father's name</label><input id="spFather"></div><div><label>Father's contact</label><input id="spFatherPhone"></div><div><label>Father's occupation</label><input id="spFatherOccupation"></div><div><label>Mother's name</label><input id="spMother"></div><div><label>Mother's contact</label><input id="spMotherPhone"></div><div><label>Mother's occupation</label><input id="spMotherOccupation"></div><div><label>Guardian name</label><input id="spGuardian"></div><div><label>Guardian phone</label><input id="spGuardianPhone" type="tel"></div><div><label>Guardian address</label><input id="spGuardianAddress"></div><div><label>Guardian occupation</label><input id="spGuardianOccupation"></div><div><label>Relation to student</label><input id="spGuardianRelation"></div><div class="wide"><button class="sp-btn" type="submit">Create Account & Submit Admission</button></div></form><p id="spAuthMessage" class="sp-note" role="status"></p></section>
+<section id="spDashboard" style="display:none"><div class="sp-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><h2 id="spStudentName" style="margin:0 0 5px">Student Profile</h2><p class="sp-note" id="spStudentEmail"></p></div><span id="spAdmissionStatus" class="sp-status">Pending approval</span></div><div class="sp-stats" style="margin-top:15px"><div class="sp-stat"><small>Student ID</small><b id="spStudentId">—</b></div><div class="sp-stat"><small>Room</small><b id="spRoom">Not assigned</b></div><div class="sp-stat"><small>Monthly Fee</small><b id="spFee">—</b></div></div></div>
+<div class="sp-card"><h2 style="margin-top:0">Today's Food Menu</h2><p class="sp-note" id="spTodayLabel"></p><div class="sp-meal"><div><small>🍛 Lunch</small><b id="spLunch">—</b><small>10:00 AM – 11:00 AM</small></div><div><small>🥟 Khaja</small><b id="spKhaja">—</b><small>3:00 PM – 4:00 PM</small></div><div><small>🍽 Dinner</small><b id="spDinner">—</b><small>7:30 PM – 8:30 PM</small></div></div><p class="sp-note" style="margin-bottom:0">Menu is shown according to Nepal local day (Asia/Kathmandu).</p></div>
+<div class="sp-card"><h3 style="margin-top:0">My Admission Details</h3><div id="spProfileDetails" class="sp-note"></div></div></section>
+<p class="sp-note" style="text-align:center;padding:15px">YUWA STATION BOYS HOSTEL · Student Portal</p></div></div>
+<div class="modal" id="modal"><div class="modalbox"><div class="modalhead"><h3>Student Detail</h3><button onclick="closeModal()">✕</button></div><div id="detail"></div><button class="btn primary" onclick="printSelected()">Print</button></div></div><div class="toast" id="toast"></div>
+<script>
+const fields=['name','nameNepali','dob','phone','email','district','municipality','ward','street','citizenship','institute','classTime','studyLevel','duration','blood','medical','father','fatherPhone','fatherOccupation','mother','motherPhone','motherOccupation','guardian','guardianAddress','guardianPhone','guardianOccupation','guardianRelation','bookingDate','room','fee','admissionDate','status','approvedBy'];
+let data=JSON.parse(localStorage.hostelStudents||'[]'),rooms=JSON.parse(localStorage.hostelRooms||'[]'),settings=JSON.parse(localStorage.hostelSettings||'{}'),photo='',selected='';
+const defaultRooms=[['A101',4],['A102',3],['A103',1],['A104',2],['A105',3],['A106',3],['B201',4],['B202',3],['B203',1],['B204',2],['B205',3],['B206',3]];
+// Migrate B-block room names (B101-B106 -> B201-B206) while preserving student assignments and room IDs.
+const roomRenameMap={B101:'B201',B102:'B202',B103:'B203',B104:'B204',B105:'B205',B106:'B206'};
+Object.entries(roomRenameMap).forEach(([oldName,newName])=>{
+  const oldRoom=rooms.find(r=>r.name===oldName),newRoom=rooms.find(r=>r.name===newName);
+  if(oldRoom){if(newRoom){newRoom.capacity=Math.max(Number(newRoom.capacity)||0,Number(oldRoom.capacity)||0);newRoom.type=`${newRoom.capacity} Seater`;rooms=rooms.filter(r=>r!==oldRoom)}else{oldRoom.name=newName;oldRoom.type=`${Number(oldRoom.capacity)||0} Seater`}}
+  data.forEach(st=>{if(st.room===oldName)st.room=newName});
+});
+// Seed the requested room inventory; retain existing occupancy/data and add only missing rooms.
+defaultRooms.forEach(([name,capacity])=>{if(!rooms.some(r=>r.name===name))rooms.push({id:crypto.randomUUID(),name,capacity,type:`${capacity} Seater`})});
+localStorage.hostelStudents=JSON.stringify(data);
+localStorage.hostelRooms=JSON.stringify(rooms);
+// Migrate obsolete demo hostel details from previously saved browser settings.
+const legacyHostelNames=['Hostel Manager system','Hostel Manager System','Hostel Manager'];
+if(legacyHostelNames.includes((settings.hostelName||'').trim())) settings.hostelName='YUWA STATION BOYS HOSTEL';
+if(['kathmandu','Kathmandu'].includes((settings.hostelAddress||'').trim())) settings.hostelAddress='Subidhanagar-32, Tinkune, Kathmandu';
+if((settings.hostelPhone||'').trim()==='566778768') settings.hostelPhone='9825942912, 9825942909';
+settings={hostelName:settings.hostelName||'YUWA STATION BOYS HOSTEL',hostelAddress:settings.hostelAddress||'Subidhanagar-32, Tinkune, Kathmandu',hostelPhone:settings.hostelPhone||'9825942912, 9825942909',hostelEmail:settings.hostelEmail||''};
+const $=x=>document.getElementById(x);
+// Improved offline Roman-to-Devanagari transliteration.
+// Exact/common-name dictionary takes priority; phonetic fallback is editable by the user.
+const nameDictionary={
+  bikesh:'बिकेश',bikash:'विकास',bikram:'विक्रम',bishal:'विशाल',binod:'विनोद',bimal:'विमल',
+  yadav:'यादव',yaadav:'यादव',kumar:'कुमार',kumari:'कुमारी',shankar:'शंकर',shah:'शाह',sah:'साह',
+  ram:'राम',rama:'राम',sita:'सीता',hari:'हरि',krishna:'कृष्ण',
+  raj:'राज',rajesh:'राजेश',ramesh:'रमेश',suresh:'सुरेश',mahesh:'महेश',dinesh:'दिनेश',
+  aman:'अमन',arjun:'अर्जुन',ajay:'अजय',anil:'अनिल',amit:'अमित',ashish:'आशिष',akash:'आकाश',
+  roshan:'रोशन',rohit:'रोहित',mohan:'मोहन',manish:'मनिष',sanjay:'सञ्जय',suman:'सुमन',
+  sunil:'सुनिल',santosh:'सन्तोष',prabin:'प्रबिन',praveen:'प्रविण',sabin:'सबिन',sagar:'सागर',
+  deepak:'दीपक',dipak:'दीपक',sandeep:'सन्दीप',sandip:'सन्दिप',suraj:'सुरज',sujan:'सुजन',
+  nisha:'निशा',neha:'नेहा',puja:'पूजा',priya:'प्रिया',sarita:'सरिता',sabina:'सबिना',
+  rita:'रीता',gita:'गीता',geeta:'गीता',radha:'राधा',laxmi:'लक्ष्मी',lakshmi:'लक्ष्मी',
+  shiva:'शिव',shivani:'शिवानी',shree:'श्री',sri:'श्री',
+  bahadur:'बहादुर',prasad:'प्रसाद',thapa:'थापा',adhikari:'अधिकारी',
+  poudel:'पौडेल',paudel:'पौडेल',rai:'राई',limbu:'लिम्बु',gurung:'गुरुङ',magar:'मगर',
+  tamang:'तामाङ',lama:'लामा',karki:'कार्की',basnet:'बस्नेत',joshi:'जोशी',pandey:'पाण्डेय',
+  chaudhary:'चौधरी',mahato:'महतो',mandal:'मण्डल',yogi:'योगी',
+  nepal:'नेपाल',shrestha:'श्रेष्ठ',श्रेष्ठ:'श्रेष्ठ',
+  'bikesh kumar yadav':'बिकेश कुमार यादव','shankar kumar shah':'शंकर कुमार शाह',
+  'ram kumar yadav':'राम कुमार यादव','sita kumari yadav':'सीता कुमारी यादव'
+};
+const consonants={kh:'ख',gh:'घ',chh:'छ',ch:'च',jh:'झ',th:'थ',dh:'ध',ph:'फ',bh:'भ',sh:'श',ng:'ङ',ny:'ञ',
+  ksh:'क्ष',tr:'त्र',gy:'ज्ञ',k:'क',g:'ग',c:'क',j:'ज',t:'त',d:'द',n:'न',p:'प',b:'ब',m:'म',y:'य',r:'र',l:'ल',w:'व',v:'व',s:'स',h:'ह',f:'फ',z:'ज',q:'क',x:'क्स'};
+const vowels={aa:'आ',a:'अ',ii:'ई',ee:'ई',i:'इ',uu:'ऊ',oo:'ऊ',u:'उ',ai:'ऐ',au:'औ',ei:'ए',oi:'ओइ',ou:'औ',e:'ए',o:'ओ'};
+const matras={aa:'ा',a:'',ii:'ी',ee:'ी',i:'ि',uu:'ू',oo:'ू',u:'ु',ai:'ै',au:'ौ',ei:'े',e:'े',o:'ो'};
+function transliterateWord(w){
+ const word=w.toLowerCase(); if(nameDictionary[word]) return nameDictionary[word];
+ let out='',i=0,hasConsonant=false;
+ const ckeys=Object.keys(consonants).sort((a,b)=>b.length-a.length), vkeys=Object.keys(vowels).sort((a,b)=>b.length-a.length);
+ while(i<word.length){
+  let v=vkeys.find(k=>word.startsWith(k,i));
+  let c=ckeys.find(k=>word.startsWith(k,i));
+  if(v && (!c || v.length>=c.length)){
+    out+=hasConsonant?matras[v]:vowels[v]; hasConsonant=false; i+=v.length; continue;
+  }
+  if(c){out+=consonants[c];hasConsonant=true;i+=c.length;continue;}
+  out+=word[i];hasConsonant=false;i++;
+ }
+ // At word end, names conventionally suppress the final inherent vowel in many spellings.
+ return out;
+}
+function romanToNepali(text){
+ const input=String(text||'').trim(); if(!input)return '';
+ const exact=nameDictionary[input.toLowerCase()]; if(exact)return exact;
+ return input.split(/(\s+|[-])/).map(part=>/^\s+$|^-$/u.test(part)?part:transliterateWord(part)).join('');
+}
+$('name').addEventListener('input',()=>{$('nameNepali').value=romanToNepali($('name').value)});
+
+const signatureCanvas=$('signaturePad'), signatureCtx=signatureCanvas.getContext('2d');
+let signing=false, signatureHasInk=false;
+signatureCtx.strokeStyle='#111';signatureCtx.lineWidth=3;signatureCtx.lineCap='round';signatureCtx.lineJoin='round';
+function signatureData(){return signatureHasInk?signatureCanvas.toDataURL('image/png'):''}
+function clearSignature(){if(!signatureCanvas)return;signatureCtx.clearRect(0,0,signatureCanvas.width,signatureCanvas.height);signatureHasInk=false}
+function loadSignature(data){clearSignature();if(!data)return;let img=new Image();img.onload=()=>{signatureCtx.drawImage(img,0,0,signatureCanvas.width,signatureCanvas.height);signatureHasInk=true};img.src=data}
+function signaturePoint(e){let r=signatureCanvas.getBoundingClientRect();return{x:(e.clientX-r.left)*signatureCanvas.width/r.width,y:(e.clientY-r.top)*signatureCanvas.height/r.height}}
+signatureCanvas.addEventListener('pointerdown',e=>{e.preventDefault();signing=true;signatureCanvas.setPointerCapture(e.pointerId);let p=signaturePoint(e);signatureCtx.beginPath();signatureCtx.moveTo(p.x,p.y);signatureCtx.lineTo(p.x+0.1,p.y+0.1);signatureCtx.stroke();signatureHasInk=true});
+signatureCanvas.addEventListener('pointermove',e=>{if(!signing)return;e.preventDefault();let p=signaturePoint(e);signatureCtx.lineTo(p.x,p.y);signatureCtx.stroke()});
+['pointerup','pointercancel','pointerleave'].forEach(ev=>signatureCanvas.addEventListener(ev,()=>{signing=false}));
+
+function save(){localStorage.hostelStudents=JSON.stringify(data);localStorage.hostelRooms=JSON.stringify(rooms);render()}
+function toast(m){$('toast').textContent=m;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2300)}
+function page(n){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$(n).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===n));$('title').textContent=({dashboard:'Dashboard',students:'Student Records',admission:'New Admission',rooms:'Room Management',settings:'Settings',foodRoutine:'Food Routine'})[n];window.scrollTo(0,0)}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>page(b.dataset.page));
+
+function updateFoodTodayHighlight(){const dayName=new Intl.DateTimeFormat('en-US',{weekday:'long',timeZone:'Asia/Kathmandu'}).format(new Date());const idx=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'].indexOf(dayName);document.querySelectorAll('#foodRoutine tbody tr').forEach(row=>{const isToday=Number(row.dataset.weekday)===idx;row.classList.toggle('today-row',isToday);const pill=row.querySelector('.day-pill');if(pill){pill.innerHTML=row.dataset.weekday==idx?dayName+' <span class="today-tag">TODAY</span>':dayNameForRow(row.dataset.weekday)}})}
+function dayNameForRow(n){return ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][Number(n)]||''}
+updateFoodTodayHighlight();setInterval(updateFoodTodayHighlight,60000);
+function printFoodRoutine(){document.body.classList.add('food-printing');window.print();setTimeout(()=>document.body.classList.remove('food-printing'),500)}
+window.addEventListener('beforeprint',()=>{if($('foodRoutine').classList.contains('active'))document.body.classList.add('food-printing')});window.addEventListener('afterprint',()=>document.body.classList.remove('food-printing'));
+function newStudent(){clearForm();page('admission')}
+function clearForm(){ $('form').reset();$('id').value='';photo='';clearSignature();$('preview').textContent='Photo';$('formTitle').textContent='Student Admission Form';updateRoomSelect()}
+function get(){let o={};fields.forEach(k=>o[k]=$(k).value);o.food=document.querySelector('input[name=food]:checked')?.value||'';o.declaration=$('declaration').checked;o.photo=photo;o.signature=signatureData();o.id=$('id').value||crypto.randomUUID();o.created=Date.now();return o}
+$('photo').onchange=e=>{let f=e.target.files[0];if(!f)return;if(f.size>900000){toast('Photo must be under 900 KB');e.target.value='';return}let r=new FileReader();r.onload=()=>{photo=r.result;$('preview').innerHTML='<img src="'+photo+'">'};r.readAsDataURL(f)};
+$('form').onsubmit=e=>{e.preventDefault();let o=get(),idx=data.findIndex(x=>x.id===o.id);if(o.status==='Admitted'){let room=rooms.find(r=>r.name===o.room);if(!room){toast('Please select a room for admitted student');return}let occupied=admittedCount(room.name,o.id);if(occupied>=room.capacity){toast('This room is full. Please choose another room.');updateRoomSelect(o.id);return}}if(idx>=0){o.created=data[idx].created;data[idx]=o;toast('Record updated')}else{data.unshift(o);toast('Student saved')};save();clearForm();page('students')};
+function edit(id){let s=data.find(x=>x.id===id);if(!s)return;$('id').value=s.id;fields.forEach(k=>$(k).value=s[k]||'');if(s.food){let r=document.querySelector('input[name=food][value="'+s.food+'"]');if(r)r.checked=true}$('declaration').checked=!!s.declaration;photo=s.photo||'';$('preview').innerHTML=photo?'<img src="'+photo+'">':'Photo';loadSignature(s.signature||'');$('formTitle').textContent='Edit Application';updateRoomSelect(s.id);$('room').value=s.room||'';page('admission')}
+function esc(v){return String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function row(s,full=false){return `<tr><td><b>${esc(s.name)}</b><br>${esc(s.nameNepali)}</td><td>${esc(s.phone)}</td><td>${esc(s.institute||'—')}</td>${full?`<td>${esc(s.studyLevel)}</td><td>${esc(s.room||'—')}</td>`:''}<td>${esc(s.admissionDate||'—')}</td><td><span class="badge ${s.status==='Pending'?'pending':''}">${esc(s.status||'Pending')}</span></td><td><button class="small" onclick="view('${s.id}')">View</button> <button class="small" onclick="edit('${s.id}')">Edit</button> <button class="small" onclick="printOne('${s.id}')">Print</button> <button class="small" onclick="del('${s.id}')">Delete</button></td></tr>`}
+function admittedCount(roomName,excludeId=''){return data.filter(s=>s.room===roomName&&s.status==='Admitted'&&s.id!==excludeId).length}
+function roomVacancy(r,excludeId=''){return Math.max(0,Number(r.capacity||0)-admittedCount(r.name,excludeId))}
+function updateRoomSelect(excludeId=''){let current=$('room').value;let editing=excludeId||$('id').value||'';let options=['<option value=\"\">Select available room</option>'];rooms.forEach(r=>{let vacant=roomVacancy(r,editing);if(vacant>0||r.name===current||(editing&&data.some(s=>s.id===editing&&s.room===r.name)))options.push(`<option value=\"${esc(r.name)}\" ${r.name===current?'selected':''}>${esc(r.name)} · ${r.capacity} seater · ${vacant} vacant</option>`)});$('room').innerHTML=options.join('');let selectedRoom=rooms.find(r=>r.name===$('room').value);$('roomHint').textContent=selectedRoom?`${selectedRoom.name}: ${selectedRoom.capacity} seats · ${roomVacancy(selectedRoom,editing)} bed(s) available`:'Only rooms with vacant beds are listed.'}
+function render(){let q=($('search')?.value||'').toLowerCase(),f=$('filter')?.value||'';let list=data.filter(s=>(!f||s.status===f)&&[s.name,s.phone,s.institute,s.room,s.nameNepali].join(' ').toLowerCase().includes(q));$('records').innerHTML=list.map(s=>row(s,true)).join('')||'<tr><td colspan=\"7\" class=\"empty\">No records found</td></tr>';$('recent').innerHTML=data.slice(0,5).map(s=>row(s)).join('')||'<tr><td colspan=\"6\" class=\"empty\">No admissions yet</td></tr>';$('total').textContent=data.length;$('admitted').textContent=data.filter(s=>s.status==='Admitted').length;$('roomcount').textContent=rooms.length;let d=new Date();$('monthly').textContent=data.filter(s=>{let x=new Date(s.admissionDate||s.created);return x.getMonth()===d.getMonth()&&x.getFullYear()===d.getFullYear()}).length;let totalVacant=rooms.reduce((sum,r)=>sum+roomVacancy(r),0),availableRooms=rooms.filter(r=>roomVacancy(r)>0);$('bedsRemain').textContent=totalVacant;$('roomsRemain').textContent=availableRooms.length;$('roomAvailability').innerHTML=rooms.map(r=>{let n=admittedCount(r.name),vac=roomVacancy(r);return `<div class=\"room-card ${vac===0?'full':''}\"><div><div class=\"room-name\">${esc(r.name)} · ${r.capacity} Seater</div><div class=\"room-sub\">Occupied ${n}/${r.capacity}</div></div><div class=\"room-vacant\">${vac===0?'FULL':vac+' bed(s) vacant'}</div></div>`}).join('');$('roomRows').innerHTML=rooms.map(r=>{let n=admittedCount(r.name);return `<tr><td>${esc(r.name)}</td><td>${esc(r.type)}</td><td>${r.capacity}</td><td>${n}</td><td>${roomVacancy(r)}</td><td><button class=\"small\" onclick=\"removeRoom('${r.id}')\">Delete</button></td></tr>`}).join('')||'<tr><td colspan=\"6\" class=\"empty\">No rooms added</td></tr>';updateRoomSelect()}
+$('search').oninput=render;$('filter').onchange=render;
+function del(id){if(confirm('Delete student record?')){data=data.filter(x=>x.id!==id);save()}}
+$('roomForm').onsubmit=e=>{e.preventDefault();let name=$('roomName').value.trim();if(rooms.some(r=>r.name.toLowerCase()===name.toLowerCase())){toast('Room already exists');return}rooms.push({id:crypto.randomUUID(),name,capacity:+$('capacity').value,type:$('roomType').value});e.target.reset();save();toast('Room added')};
+function removeRoom(id){let r=rooms.find(x=>x.id===id);if(r&&data.some(s=>s.room===r.name&&s.status==='Admitted')){toast('Cannot delete room while admitted students are assigned');return}if(confirm('Delete this room?')){rooms=rooms.filter(r=>r.id!==id);save()}}
+
+function applicationMarkup(s){
+const v=k=>esc(s[k]||'');
+const photoHtml=s.photo?`<img class="student-photo" src="${s.photo}">`:`<div class="student-photo photo-placeholder">Photo</div>`;
+const date=s.bookingDate||s.created?esc(s.bookingDate||new Date(s.created).toLocaleDateString()):'';
+const foods=['Vegetarian','Only Egg','Non-vegetarian'].map(x=>`<span>${x} <b>${s.food===x?'☑':'□'}</b></span>`).join('');
+return `<div class="application-sheet">
+<header class="app-header"><div class="hostel-title">${esc(settings.hostelName||'YUWA STATION BOYS HOSTEL')}</div><div class="hostel-address">${esc(settings.hostelAddress||'')}</div><div class="hostel-phone">Ph.: ${esc(settings.hostelPhone||'')}</div>${photoHtml}</header>
+<div class="form-banner">Application Form</div>
+<div class="letter"><div>Dear Sir/Madam,</div><p>I, <span class="underline-fill">${v('name')}</span> being interested to live in this hostel have submitted this application<br>(filling up all the details concerning me) along with other necessary documents.</p><span class="date-line">Date: ${date}</span></div>
+<div class="section-banner"><span>STUDENT'S PROFILE</span></div>
+<div class="form-row"><label>Student's Name (IN CAPITAL)</label><div class="box-value capital">${v('name')}</div></div>
+<div class="form-row"><label>Student's Name (IN NEPALI)</label><div class="box-value">${v('nameNepali')}</div></div>
+<div class="form-row three"><label>Date of Birth</label><div class="box-value">${v('dob')}</div><label>Contact No.</label><div class="box-value">${v('phone')}</div><label>E-mail</label><div class="box-value">${v('email')}</div></div>
+<div class="form-row two"><label>Address: District</label><div class="box-value">${v('district')}</div><label>Metro/Sub-Metro/Rural/Municipality</label><div class="box-value">${v('municipality')}</div></div>
+<div class="form-row two"><label>Ward No.</label><div class="box-value short">${v('ward')}</div><label>Street Name/Tole/Chowk</label><div class="box-value">${v('street')}</div></div>
+<div class="form-row"><label>Citizenship No./Date of Issue/Place</label><div class="box-value">${v('citizenship')}</div></div>
+<div class="form-row two"><label>Name of the Educational Institute</label><div class="box-value">${v('institute')}</div><label>Class Time</label><div class="box-value">${v('classTime')}</div></div>
+<div class="form-row two"><label>Level of Study</label><div class="box-value">${v('studyLevel')}</div><label>Time duration to stay in the hostel</label><div class="box-value">${v('duration')}</div></div>
+<div class="form-row two"><label>Blood Group</label><div class="box-value">${v('blood')}</div><label>Food :</label><div class="food-box">${foods}</div></div>
+<div class="form-row"><label>Mention the disease (if any)</label><div class="box-value">${v('medical')}</div></div>
+<div class="section-banner"><span>GUARDIAN'S PROFILE</span></div>
+<div class="form-row three"><label>Father's Name</label><div class="box-value">${v('father')}</div><label>Contact No.</label><div class="box-value">${v('fatherPhone')}</div><label>Occupation</label><div class="box-value">${v('fatherOccupation')}</div></div>
+<div class="form-row three"><label>Mother's Name</label><div class="box-value">${v('mother')}</div><label>Contact No.</label><div class="box-value">${v('motherPhone')}</div><label>Occupation</label><div class="box-value">${v('motherOccupation')}</div></div>
+<div class="form-row two"><label>Name of the Local Guardian</label><div class="box-value">${v('guardian')}</div><label>Address :</label><div class="box-value">${v('guardianAddress')}</div></div>
+<div class="form-row three"><label>Contact No.</label><div class="box-value">${v('guardianPhone')}</div><label>Occupation</label><div class="box-value">${v('guardianOccupation')}</div><label>Relation</label><div class="box-value">${v('guardianRelation')}</div></div>
+<div class="declaration">I hereby declare that I am fully satisfied with the terms and conditions of the hostel. I agree every rule and regulation of the hostel and would like to get admission. I promise that I will not violate any rules. If found, I accept any action taken by the hostel management. Therefore, I would like to request the hostel management to allow me to get admission.</div>
+<div class="signature">Student's Signature:
+${s.signature?`<img class="printed-signature" src="${s.signature}" alt="Student digital signature">`:`<span class="signature-line">________________________________</span>`}
+</div>
+<div class="official"><div class="official-label">For Official Purpose Only</div><div class="official-grid"><div><div class="official-row"><label>Booking Date</label><span>${v('bookingDate')}</span><label>Room No.</label><span>${v('room')}</span></div><div class="official-row"><label>Monthly Fee</label><span>${v('fee')?`Rs. ${v('fee')}`:''}</span></div><div class="official-row"><label>Admission Date</label><span>${v('admissionDate')}</span></div></div><div class="approved"><b>Approved by</b><div><label>Name</label><span>${v('approvedBy')}</span></div><div><label>Signature</label><span></span></div></div></div>
+</div>`;
+}
+const applicationStyles=`<style>
+.application-sheet{font-family:Arial,Helvetica,sans-serif;color:#111;background:white;max-width:850px;margin:auto;padding:18px 20px;font-size:12px;line-height:1.35}
+.app-header{text-align:center;position:relative;padding:3px 110px 8px 0;min-height:95px}.hostel-title{font-family:Georgia,serif;font-weight:bold;font-size:28px;letter-spacing:.35px}.hostel-address,.hostel-phone{font-weight:bold;font-size:15px;line-height:1.35;margin-top:2px}.student-photo{position:absolute;right:4px;top:2px;width:85px;height:105px;object-fit:cover;border:2px solid #111;border-radius:8px}.photo-placeholder{display:grid;place-items:center;font-size:13px;font-weight:normal}
+.form-banner{background:#123b35;color:white;border:2px solid #111;border-radius:8px;text-align:center;font-family:Georgia,serif;font-style:italic;font-weight:bold;font-size:20px;padding:2px;margin:6px auto 12px;width:34%}
+.letter{position:relative;padding:0 0 17px}.letter p{margin:8px 0 0;line-height:1.55}.underline-fill{display:inline-block;min-width:130px;border-bottom:1px dotted #222;padding:0 4px}.date-line{position:absolute;right:0;top:0}
+.section-banner{margin:9px 0 6px;border-top:2px solid #111;text-align:center;font-weight:bold;font-size:13px;height:18px;display:flex;justify-content:center;align-items:center}.section-banner span{background:#111;color:white;border-radius:5px;padding:2px 10px}
+.form-row{display:grid;grid-template-columns:30% 1fr;align-items:center;gap:4px;margin:5px 0;min-height:25px}.form-row.two{grid-template-columns:19% 24% 28% 1fr}.form-row.three{grid-template-columns:12% 19% 10% 22% 7% 1fr}.form-row label{font-weight:bold;font-size:11px}.box-value{border:2px solid #222;min-height:25px;padding:3px 5px;overflow-wrap:anywhere}.capital{text-transform:uppercase;letter-spacing:2px}.box-value.short{max-width:75px}.food-box{display:flex;justify-content:space-between;gap:6px;border:0}.food-box span{font-size:10px;white-space:nowrap}.declaration{font-weight:bold;font-style:italic;margin:13px 0 8px;line-height:1.45}.signature{text-align:right;font-weight:bold;font-size:14px;margin:10px 4px 12px}.official{border:3px solid #111;border-radius:12px;padding:12px 8px 8px;position:relative;margin-top:12px}.official-label{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:#111;color:white;border-radius:6px;padding:2px 10px;font-weight:bold;white-space:nowrap}.official-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}.official-row{display:grid;grid-template-columns:27% 1fr 17% 20%;align-items:center;gap:4px;margin:4px 0}.official-row:nth-child(2),.official-row:nth-child(3){grid-template-columns:27% 1fr}.official-row span,.approved span{border:2px solid #222;min-height:23px;padding:2px 4px}.official-row label,.approved label{font-weight:bold;font-size:11px}.approved>b{display:block;text-align:center;font-size:15px;margin-bottom:5px}.approved>div{display:grid;grid-template-columns:20% 1fr;gap:4px;margin:4px 0}
+@media(max-width:650px){.application-sheet{padding:12px;font-size:10px}.hostel-title{font-size:20px}.app-header{padding-right:90px;min-height:90px}.student-photo{width:75px;height:90px}.form-row.two{grid-template-columns:20% 25% 27% 1fr}.form-row.three{grid-template-columns:13% 18% 10% 21% 8% 1fr}.form-banner{width:50%}}
+@media print{body{margin:0;background:white}.application-sheet{width:100%;max-width:none;margin:0;padding:8mm 7mm;box-shadow:none;font-size:11px}.student-photo{width:25mm;height:30mm}.hostel-title{font-size:25px}.app-header{min-height:30mm}.form-row{margin:4px 0;min-height:23px}.box-value{min-height:23px}.declaration{margin:10px 0}.official{margin-top:10px}@page{size:A4 portrait;margin:8mm}}
+
+.printed-signature{display:inline-block;vertical-align:middle;max-width:55mm;max-height:17mm;object-fit:contain;margin-left:4mm}
+.signature-line{display:inline-block;min-width:55mm;border-bottom:1px solid #222}
+@media print{.printed-signature{max-width:48mm;max-height:14mm}.signature{display:flex;justify-content:flex-end;align-items:center;gap:2mm}}
+/* Mobile/tablet application preview: keep each label paired with its value */
+@media screen and (max-width:760px){.application-sheet{width:100%;max-width:100%;padding:12px;font-size:12px;overflow-wrap:anywhere}.app-header{padding:4px 96px 8px 4px;min-height:90px}.hostel-title{font-size:clamp(18px,5vw,24px);line-height:1.15}.hostel-address,.hostel-phone{font-size:12px}.student-photo{width:74px;height:90px;right:2px}.form-banner{width:min(62%,260px);font-size:17px}.form-row,.form-row.two,.form-row.three{grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:5px;margin:7px 0;min-height:0}.form-row label{font-size:11px;line-height:1.25;overflow-wrap:anywhere}.box-value{min-width:0;min-height:28px;padding:5px;overflow-wrap:anywhere;word-break:break-word}.box-value.short{max-width:none}.food-box{justify-content:flex-start;flex-wrap:wrap;gap:7px}.food-box span{white-space:normal}.official-grid{grid-template-columns:minmax(0,1fr);gap:8px}.official-row,.official-row:nth-child(2),.official-row:nth-child(3){grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:5px}.official-row label,.approved label{font-size:10px}.official-label{max-width:90%;font-size:11px}.approved>div{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.date-line{position:static;text-align:right;margin-top:5px}.letter{padding-bottom:8px}.declaration{font-size:11px}.signature{font-size:12px;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:5px}.printed-signature{max-width:45%;max-height:45px}}
+@media screen and (max-width:420px){.application-sheet{padding:9px;font-size:11px}.app-header{padding-right:82px;min-height:83px}.hostel-title{font-size:17px}.student-photo{width:65px;height:80px}.form-banner{width:70%;font-size:15px}.form-row,.form-row.two,.form-row.three,.official-row,.official-row:nth-child(2),.official-row:nth-child(3){grid-template-columns:minmax(0,1fr);gap:2px}.form-row label,.official-row label{margin-top:4px}.box-value{min-height:25px}.official{padding:13px 6px 6px}.signature-line{min-width:40mm}}
+/* Print layout fix: fit application to A4 and prevent horizontal clipping */
+@media print {
+  @page { size: A4 portrait; margin: 7mm; }
+  html, body { width: 100% !important; margin: 0 !important; padding: 0 !important; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .application-sheet {
+    width: 196mm !important; max-width: 196mm !important;
+    margin: 0 auto !important; padding: 2mm 2mm !important;
+    box-sizing: border-box !important; font-size: 9.2pt !important;
+    line-height: 1.15 !important; overflow: visible !important;
+  }
+  .app-header {
+    min-height: 24mm !important; padding: 1mm 30mm 2mm 1mm !important;
+    page-break-inside: avoid !important; break-inside: avoid !important;
+  }
+  .hostel-title { font-size: 20pt !important; line-height: 1.1 !important; overflow-wrap: anywhere; }
+  .hostel-address, .hostel-phone { font-size: 10pt !important; }
+  .student-photo { width: 23mm !important; height: 28mm !important; right: 1mm !important; top: 1mm !important; }
+  .form-banner { width: 42% !important; font-size: 15pt !important; margin: 2mm auto 3mm !important; }
+  .letter { padding-bottom: 3mm !important; }
+  .letter p { line-height: 1.25 !important; margin: 2mm 0 !important; }
+  .section-banner { margin: 2mm 0 1mm !important; height: auto !important; min-height: 5mm !important; font-size: 9.5pt !important; }
+  .section-banner span { padding: 1mm 3mm !important; }
+  .form-row { gap: 1mm !important; margin: 1.2mm 0 !important; min-height: 6mm !important; }
+  .form-row.two { grid-template-columns: 18% 24% 27% 1fr !important; }
+  .form-row.three { grid-template-columns: 12% 19% 10% 21% 8% 1fr !important; }
+  .form-row label { font-size: 8pt !important; line-height: 1.1 !important; }
+  .box-value { min-height: 6mm !important; padding: 1mm 1.2mm !important; border-width: 1px !important; font-size: 8.5pt !important; overflow-wrap: anywhere !important; }
+  .food-box { gap: 1mm !important; flex-wrap: wrap !important; }
+  .food-box span { font-size: 7.5pt !important; }
+  .declaration { font-size: 8.5pt !important; line-height: 1.25 !important; margin: 2mm 0 !important; }
+  .signature { font-size: 10pt !important; margin: 2mm 1mm !important; }
+  .official { border-width: 1.5px !important; border-radius: 3mm !important; padding: 3mm 2mm 2mm !important; margin-top: 3mm !important; }
+  .official-label { font-size: 9pt !important; padding: 1mm 3mm !important; }
+  .official-grid { gap: 3mm !important; }
+  .official-row { gap: 1mm !important; margin: 1mm 0 !important; }
+  .official-row span, .approved span { min-height: 6mm !important; padding: 1mm !important; border-width: 1px !important; }
+  .approved label, .official-row label { font-size: 8pt !important; }
+  .application-sheet, .app-header, .section-banner, .official { break-inside: avoid !important; page-break-inside: avoid !important; }
+}
+
+.food-hero{display:flex;align-items:center;gap:16px;padding:22px;border-radius:18px;background:linear-gradient(120deg,#132b4a,#2563a5);color:#fff;margin-bottom:18px;box-shadow:0 10px 24px #15365b22}.food-hero-icon{width:58px;height:58px;border-radius:16px;background:#ffffff1b;display:grid;place-items:center;font-size:30px}.food-kicker{font-size:10px;letter-spacing:.16em;color:#ffd39b;font-weight:800}.food-hero h1{font-size:clamp(16px,2.4vw,23px);margin:5px 0}.food-hero p{margin:0;color:#d3e2f3;font-size:13px}.food-print{margin-left:auto;background:#fff;color:#173452}.food-table-panel{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 5px 18px #162e4b08}.food-table-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.food-table-title h2{margin:0;font-size:18px}.food-table-title p{margin:5px 0 0;color:var(--muted);font-size:12px}.food-week-chip{font-size:10px;font-weight:800;color:#2464c7;background:#eaf2ff;padding:8px 11px;border-radius:20px;white-space:nowrap}.food-table{min-width:650px}.food-table th{background:#142c4b;color:#fff;font-size:11px;padding:13px}.food-table td{font-size:13px;padding:14px 12px}.food-table tbody tr:nth-child(even){background:#f7f9fc}.food-table tbody tr:hover{background:#fff6ed}.day-pill{display:inline-block;font-weight:750;color:#18395e;background:#e9f1fb;padding:7px 10px;border-radius:8px;white-space:nowrap}.food-extras-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}.food-extra{padding:17px;background:white;border:1px solid var(--line);border-radius:14px;display:grid;grid-template-columns:42px 1fr;gap:5px 10px;align-items:center}.extra-icon{grid-row:span 2;width:40px;height:40px;background:#fff4e7;border-radius:12px;display:grid;place-items:center;font-size:22px}.food-extra h3{margin:0;font-size:14px}.food-extra p{margin:0;color:#637187;font-size:12px;line-height:1.65}.fish-note{margin-top:14px;padding:13px 16px;background:#e8f8ff;border:1px solid #b8e8fa;border-radius:12px;color:#165879;font-size:13px}@media(max-width:600px){.food-hero{padding:14px;gap:10px;flex-wrap:wrap}.food-hero-icon{width:45px;height:45px;font-size:24px}.food-hero h1{font-size:15px}.food-print{margin:0;width:100%}.food-table-panel{padding:12px}.food-table-title{align-items:flex-start;flex-direction:column}.food-extras-grid{grid-template-columns:1fr}.food-table td{padding:10px}}
+@media print{body.food-printing *{visibility:hidden!important}body.food-printing #foodRoutine,body.food-printing #foodRoutine *{visibility:visible!important}body.food-printing #foodRoutine{position:absolute;inset:0;width:100%;padding:10px}body.food-printing .food-hero{background:#16365d!important;color:white!important;print-color-adjust:exact}.food-printing .food-print{display:none}.food-table{min-width:0}.food-table th{print-color-adjust:exact}}
+</style>`;
+function view(id){let s=data.find(x=>x.id===id);selected=id;if(!s)return;$('detail').innerHTML=applicationStyles+applicationMarkup(s);$('modal').classList.add('open')}
+function closeModal(){$('modal').classList.remove('open')}
+function printSelected(){printOne(selected)}
+function printOne(id){let s=data.find(x=>x.id===id);if(!s)return;let w=window.open('','_blank');if(!w){toast('Allow pop-ups for printing');return}w.document.write(`<!doctype html><html><head><title>Hostel Application - ${esc(s.name)}</title>${applicationStyles}</head><body>${applicationMarkup(s)}<script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close()}
+function csv(){let keys=['name','phone','email','institute','studyLevel','room','status','admissionDate','guardian','guardianPhone'];let txt=[keys,...data.map(s=>keys.map(k=>s[k]||''))].map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+txt],{type:'text/csv'}));a.download='hostel_students.csv';a.click()}
+$('foodHostelName').textContent=settings.hostelName||$('hostelName')?.value||'YUWA STATION BOYS HOSTEL';$('settingsForm').onsubmit=e=>{e.preventDefault();settings={hostelName:$('hostelName').value,hostelAddress:$('hostelAddress').value,hostelPhone:$('hostelPhone').value,hostelEmail:$('hostelEmail').value};localStorage.hostelSettings=JSON.stringify(settings);$('foodHostelName').textContent=settings.hostelName||'YUWA STATION BOYS HOSTEL';toast('Settings saved')};
+function wipe(){if(confirm('Delete all demo student and room data?')){data=[];rooms=[];save();toast('Data cleared')}}
+['hostelName','hostelAddress','hostelPhone','hostelEmail'].forEach(k=>$(k).value=settings[k]||$(k).value);
+// Ensure official hostel details are populated in the print header and settings.
+localStorage.hostelSettings=JSON.stringify(settings);
+
+// Nepal live clock + BS date (table-based calendar anchors for BS 2083)
+(function initNepalClock(){
+ const months=['बैशाख','जेठ','असार','श्रावण','भदौ','असोज','कार्तिक','मंसिर','पुष','माघ','फागुन','चैत'];
+ const weekdays=['आइतबार','सोमबार','मंगलबार','बुधबार','बिहिबार','शुक्रबार','शनिबार'];
+ const nepDigits=n=>String(n).replace(/[0-9]/g,d=>'०१२३४५६७८९'[d]);
+ // Verified AD starts for BS 2083 months; the clock converts by exact day offsets.
+ const starts=[
+  ['2026-04-14',2083,1],['2026-05-15',2083,2],['2026-06-15',2083,3],['2026-07-17',2083,4],
+  ['2026-08-17',2083,5],['2026-09-17',2083,6],['2026-10-18',2083,7],['2026-11-17',2083,8],
+  ['2026-12-16',2083,9],['2027-01-15',2083,10],['2027-02-13',2083,11],['2027-03-15',2083,12],['2027-04-14',2084,1]
+ ].map(([iso,y,m])=>({iso,year:y,month:m}));
+ function bsFor(date){const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kathmandu',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(date);const obj={};parts.forEach(p=>obj[p.type]=p.value);const target=new Date(Date.UTC(Number(obj.year),Number(obj.month)-1,Number(obj.day)));
+  let a=null;for(let i=0;i<starts.length;i++){const [yy,mm,dd]=starts[i].iso.split('-').map(Number);const st=new Date(Date.UTC(yy,mm-1,dd));if(st<=target)a=starts[i];else break;}
+  if(!a)return null;const [yy,mm,dd]=a.iso.split('-').map(Number);const anchor=new Date(Date.UTC(yy,mm-1,dd));const diff=Math.floor((target-anchor)/86400000);return {year:a.year,month:a.month,day:diff+1};
+ }
+ function update(){const now=new Date();const time=new Intl.DateTimeFormat('ne-NP',{timeZone:'Asia/Kathmandu',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true}).format(now);const day=new Intl.DateTimeFormat('ne-NP',{timeZone:'Asia/Kathmandu',weekday:'long'}).format(now);const bs=bsFor(now);
+  const timeEl=document.getElementById('npTime'),dateEl=document.getElementById('npDate'),dayEl=document.getElementById('npDay');if(!timeEl)return;
+  timeEl.textContent=time+' NPT';if(bs){dateEl.textContent=`${nepDigits(bs.day)} ${months[bs.month-1]} ${nepDigits(bs.year)} BS`;dayEl.textContent=day+' · विक्रम संवत्';}else{dateEl.textContent='BS date table उपलब्ध छैन';dayEl.textContent=day+' · नेपाल समय';}
+ }
+ update();setInterval(update,1000);
+})();
+
+
+/* ================= HOSTEL PWA + FIREBASE STUDENT PORTAL =================
+   Add your Firebase web app config and authorised admin emails below.
+   Never put service-account credentials in this file.
+========================================================================= */
+const firebaseConfig = {
+  apiKey: "AIzaSyDTjbKVHhf_irDeIpobqIaouJKBe-FlfRY",
+  authDomain: "hostel-management-softwa-4aae0.firebaseapp.com",
+  projectId: "hostel-management-softwa-4aae0",
+  storageBucket: "hostel-management-softwa-4aae0.firebasestorage.app",
+  messagingSenderId: "506505314030",
+  appId: "1:506505314030:web:6580e3c60a33cfa997bdff"
+};
+const HOSTEL_ADMIN_EMAILS=["hostel123@gmail.com"]; // replace with actual admin email(s), lowercase
+let hostelAuth=null,hostelDb=null,studentUnsub=null,menuUnsub=null,installPrompt=null,cloudReady=false;
+const portalMode=new URLSearchParams(location.search).get('portal')==='student';if(portalMode){const ml=document.querySelector('link[rel=manifest]');if(ml)ml.href='manifest-student.webmanifest';}
+const weekdaysEn=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+function portalLink(){const u=new URL(location.href);u.searchParams.set('portal','student');u.hash='';return u.href}
+function makeQr(){const host=$('adminStudentQr');if(!host)return;host.innerHTML='';const url=portalLink();$('studentPortalUrl').textContent=url;if(window.QRCode){new QRCode(host,{text:url,width:150,height:150,correctLevel:QRCode.CorrectLevel.H})}else{host.innerHTML='<img alt="Student portal QR code" width="150" height="150" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data='+encodeURIComponent(url)+'">'}}
+function downloadStudentQR(){const img=$('adminStudentQr')?.querySelector('img')||$('adminStudentQr')?.querySelector('canvas');if(!img){toast('QR code is not ready');return}let a=document.createElement('a');a.download='yuwa-station-student-portal-qr.png';a.href=img.tagName==='CANVAS'?img.toDataURL('image/png'):img.src;a.click()}
+function copyStudentPortalLink(){const u=portalLink();navigator.clipboard?.writeText(u).then(()=>toast('Student portal link copied')).catch(()=>prompt('Copy this link',u))||prompt('Copy this link',u)}
+function showPortalAuth(tab='login'){$('spLoginForm').style.display=tab==='login'?'grid':'none';$('spRegisterForm').style.display=tab==='register'?'grid':'none';$('spLoginTab').classList.toggle('active',tab==='login');$('spRegisterTab').classList.toggle('active',tab==='register');$('spAuthView').style.display='block';$('spDashboard').style.display='none'}
+function spMessage(t){$('spAuthMessage').textContent=t}
+function adminMessage(t){$('adminAuthMessage').textContent=t}
+function isHostelAdmin(user){return !!user&&HOSTEL_ADMIN_EMAILS.map(x=>x.toLowerCase()).includes((user.email||'').toLowerCase())}
+function setPortalDay(menu){const now=new Date(),day=weekdaysEn[Number(new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Kathmandu',weekday:'short'}).formatToParts(now).find(p=>p.type==='weekday')?.value==='Sun'?0:now.getDay())];const today=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Kathmandu',weekday:'long'}).format(now);const idx=weekdaysEn.indexOf(today);const row=(menu||{})[today]||{};$('spTodayLabel').textContent=today+' · Nepal Time';$('spLunch').textContent=row.lunch||'Menu not published';$('spKhaja').textContent=row.khaja||'Menu not published';$('spDinner').textContent=row.dinner||'Menu not published'}
+function defaultMenuFromTable(){const out={};document.querySelectorAll('#foodRoutine tbody tr[data-weekday]').forEach(tr=>{const d=weekdaysEn[Number(tr.dataset.weekday)];const cells=tr.querySelectorAll('td');out[d]={lunch:cells[1]?.innerText.trim()||'',khaja:cells[2]?.innerText.trim()||'',dinner:cells[3]?.innerText.trim()||''}});return out}
+function drawMenuEditor(menu){const root=$('menuEditor');if(!root)return;const m=menu||defaultMenuFromTable();root.innerHTML=weekdaysEn.map((d,i)=>`<div class="field" style="border:1px solid var(--line);padding:12px;border-radius:10px"><b>${d}</b><label>Lunch</label><input data-menu-day="${d}" data-meal="lunch" value="${esc(m[d]?.lunch||'')}"><label>Khaja</label><input data-menu-day="${d}" data-meal="khaja" value="${esc(m[d]?.khaja||'')}"><label>Dinner</label><input data-menu-day="${d}" data-meal="dinner" value="${esc(m[d]?.dinner||'')}"></div>`).join('')}
+async function publishFoodMenu(){if(!cloudReady||!hostelDb){toast('Connect Firebase before publishing a shared menu');return}const m={};weekdaysEn.forEach(d=>m[d]={});document.querySelectorAll('#menuEditor [data-menu-day]').forEach(i=>m[i.dataset.menuDay][i.dataset.meal]=i.value.trim());try{await hostelDb.collection('public').doc('foodMenu').set({days:m,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});toast('Food menu published to all student devices')}catch(e){toast('Menu publish failed: '+e.message)}}
+function showStudentProfile(user,profile){$('spAuthView').style.display='none';$('spDashboard').style.display='block';$('spStudentName').textContent=profile.name||user.displayName||'Student';$('spStudentEmail').textContent=user.email||'';$('spStudentId').textContent=(profile.studentCode||user.uid.slice(0,8).toUpperCase());$('spRoom').textContent=profile.room||'Not assigned';$('spFee').textContent=profile.fee?'NPR '+profile.fee:'—';const st=profile.status||'Pending';$('spAdmissionStatus').textContent=st;$('spAdmissionStatus').classList.toggle('approved',st==='Admitted');$('spProfileDetails').innerHTML=['Phone','Institute','Study level','Food preference','Guardian','Guardian phone','Address'].map((label,i)=>{const k=['phone','institute','studyLevel','food','guardian','guardianPhone','address'][i];return `<p><b>${label}:</b> ${esc(profile[k]||'—')}</p>`}).join('')}
+function initFirebase(){const cfg=HOSTEL_FIREBASE_CONFIG;if(!cfg.apiKey||cfg.apiKey.startsWith('PASTE_')||cfg.projectId==='YOUR_PROJECT_ID'){console.warn('Firebase config not set. Cloud login and cross-device sync are disabled.');if(portalMode){$('studentPortal').classList.add('show');spMessage('Hostel administrator: configure Firebase in this HTML file before students can register or log in.')}else{$('adminAuthGate').classList.add('show');adminMessage('Configure Firebase first. See SETUP.md in the project package.')}return}try{if(!firebase.apps.length)firebase.initializeApp(cfg);hostelAuth=firebase.auth();hostelDb=firebase.firestore();cloudReady=true;hostelAuth.onAuthStateChanged(async user=>{if(portalMode){$('studentPortal').classList.add('show');$('spHostelName').textContent=settings.hostelName;if(user){$('spLogout').style.display='inline-block';const ref=hostelDb.collection('students').doc(user.uid);if(studentUnsub)studentUnsub();studentUnsub=ref.onSnapshot(s=>{if(s.exists)showStudentProfile(user,s.data());else spMessage('Student profile is not available. Please contact hostel admin.')});if(menuUnsub)menuUnsub();menuUnsub=hostelDb.collection('public').doc('foodMenu').onSnapshot(s=>setPortalDay(s.exists?s.data().days:defaultMenuFromTable()))}else{$('spLogout').style.display='none';showPortalAuth('login')}}else{if(isHostelAdmin(user)){$('adminAuthGate').classList.remove('show');if(studentUnsub){studentUnsub();studentUnsub=null}if(window.hostelStudentsUnsub)window.hostelStudentsUnsub();window.hostelStudentsUnsub=hostelDb.collection('students').onSnapshot(snap=>{data=snap.docs.map(d=>({...d.data(),id:d.id}));localStorage.hostelStudents=JSON.stringify(data);render()});hostelDb.collection('public').doc('foodMenu').onSnapshot(s=>drawMenuEditor(s.exists?s.data().days:defaultMenuFromTable()))}else{$('adminAuthGate').classList.add('show');if(user)hostelAuth.signOut()}}})}catch(e){console.error(e);toast('Firebase initialization error: '+e.message)}}
+$('adminLoginForm').addEventListener('submit',async e=>{e.preventDefault();if(!cloudReady){adminMessage('Firebase is not configured.');return}try{await hostelAuth.signInWithEmailAndPassword($('adminEmail').value.trim(),$('adminPassword').value);adminMessage('Signed in')}catch(err){adminMessage(err.message)}});
+$('spLoginTab').onclick=()=>showPortalAuth('login');$('spRegisterTab').onclick=()=>showPortalAuth('register');$('spHome').onclick=()=>{const u=new URL(location.href);u.searchParams.delete('portal');location.href=u.href};
+$('spLoginForm').addEventListener('submit',async e=>{e.preventDefault();if(!cloudReady){spMessage('Firebase setup is required.');return}try{await hostelAuth.signInWithEmailAndPassword($('spLoginEmail').value.trim(),$('spLoginPassword').value);spMessage('Login successful')}catch(err){spMessage(err.message)}});
+$('spRegisterForm').addEventListener('submit',async e=>{e.preventDefault();if(!cloudReady){spMessage('Firebase setup is required.');return}const email=$('spEmail').value.trim(),password=$('spPassword').value,name=$('spName').value.trim();if(password.length<8){spMessage('Use a password with at least 8 characters.');return}try{const cred=await hostelAuth.createUserWithEmailAndPassword(email,password);const profile={uid:cred.user.uid,name,nameNepali:'',phone:$('spPhone').value.trim(),email,dob:$('spDob').value,institute:$('spInstitute').value.trim(),classTime:$('spClassTime').value.trim(),studyLevel:$('spStudy').value.trim(),duration:$('spDuration').value.trim(),blood:$('spBlood').value,food:$('spFood').value,district:$('spDistrict').value.trim(),municipality:$('spMunicipality').value.trim(),ward:$('spWard').value.trim(),street:$('spAddress').value.trim(),address:$('spAddress').value.trim(),citizenship:$('spCitizenship').value.trim(),medical:$('spMedical').value.trim(),father:$('spFather').value.trim(),fatherPhone:$('spFatherPhone').value.trim(),fatherOccupation:$('spFatherOccupation').value.trim(),mother:$('spMother').value.trim(),motherPhone:$('spMotherPhone').value.trim(),motherOccupation:$('spMotherOccupation').value.trim(),guardian:$('spGuardian').value.trim(),guardianPhone:$('spGuardianPhone').value.trim(),guardianAddress:$('spGuardianAddress').value.trim(),guardianOccupation:$('spGuardianOccupation').value.trim(),guardianRelation:$('spGuardianRelation').value.trim(),status:'Pending',room:'',fee:'',studentCode:'YS-'+cred.user.uid.slice(0,6).toUpperCase(),createdAt:firebase.firestore.FieldValue.serverTimestamp()};await hostelDb.collection('students').doc(cred.user.uid).set(profile);await cred.user.updateProfile({displayName:name});spMessage('Account created. Your admission is pending admin approval.')}catch(err){spMessage(err.message)}});
+$('spLogout').onclick=()=>hostelAuth?.signOut();
+function save(){localStorage.hostelStudents=JSON.stringify(data);localStorage.hostelRooms=JSON.stringify(rooms);render();if(cloudReady&&isHostelAdmin(hostelAuth.currentUser)){const batch=hostelDb.batch();data.forEach(s=>{const id=s.uid||s.id;const ref=hostelDb.collection('students').doc(id);const clean={...s,uid:id};delete clean.photo;delete clean.signature;batch.set(ref,clean,{merge:true})});batch.commit().catch(e=>toast('Cloud save failed: '+e.message))}}
+// Keep existing admin editing functions, but route records created by students into the shared collection.
+const originalDeleteStudent=del;window.del=async function(id){if(!confirm('Delete student record?'))return;data=data.filter(x=>x.id!==id);save();if(cloudReady&&isHostelAdmin(hostelAuth.currentUser)){try{await hostelDb.collection('students').doc(id).delete()}catch(e){toast(e.message)}}};
+window.edit=edit;window.view=view;window.printOne=printOne;window.newStudent=newStudent;window.publishFoodMenu=publishFoodMenu;window.downloadStudentQR=downloadStudentQR;window.copyStudentPortalLink=copyStudentPortalLink;
+if(portalMode){$('studentPortal').classList.add('show');document.querySelector('.app').style.display='none';document.title='Student Portal | '+settings.hostelName;setPortalDay(defaultMenuFromTable())}else{makeQr();drawMenuEditor(defaultMenuFromTable())}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('installAppBtn').style.display='inline-block';$('spInstall').style.display='inline-block'});
+async function installHostelApp(){if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null}else alert('Use your browser menu → Install app or Add to Home Screen.')} $('installAppBtn').onclick=installHostelApp;$('spInstall').onclick=installHostelApp;
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('PWA service worker:',e)));
+$('installAppBtn').style.display='inline-block';$('spInstall').style.display='inline-block';
+if(window.QRCode===undefined){const q=document.createElement('script');q.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';q.onload=makeQr;document.head.appendChild(q)}
+initFirebase();
+
+
+render();
+</script></body></html>
