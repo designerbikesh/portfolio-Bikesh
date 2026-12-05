@@ -258,7 +258,7 @@ const Hero = (() => {
     '<span class="p">bikesh@nepal</span>:~$ <span class="w">./status.sh</span>',
     '<span class="w">→ Location:</span> Nepal',
     '<span class="w">→ Focus:</span> Web Dev · Cybersecurity · AI',
-    '<span class="w">→ Stack:</span> HTML/CSS/JS · Firebase · Flutter',
+    '<span class="w">→ Stack:</span> HTML/CSS/JS · Firebase · UI/UX',
     '<span class="w">→ Education:</span> Class 12 Science',
     '<span class="w">→ Mission:</span> secure digital solutions',
     '<span class="p">bikesh@nepal</span>:~$ <span class="w">sudo ./innovate</span>',
