@@ -555,62 +555,147 @@ const Reveal = (() => {
 /* =========================================================
    9. CONTACT FORM — validation, honeypot, success notice
    ========================================================= */
+
+/* =========================================================
+   9. CONTACT FORM — COMPLETE EMAILJS INTEGRATION
+   ========================================================= */
+
 const Contact = (() => {
+
+  const PUBLIC_KEY = 'Rd-YybWKUiu7roqsA';
+  const SERVICE_ID = 'service_1928tkn';
+  const TEMPLATE_ID = 'template_btfz54m';
+
   function init() {
-    const form = $('#contactForm');
-    const status = $('#formStatus');
-    const submit = $('#contactSubmit');
 
-    function setError(field, msg) {
-      const wrap = field.closest('.form-field');
-      wrap.classList.toggle('invalid', !!msg);
-      wrap.querySelector('.form-error').textContent = msg || '';
+    const form = document.getElementById('contactForm');
+    const status = document.getElementById('formStatus');
+    const submit = document.getElementById('contactSubmit');
+
+    console.log('[Contact] Initializing...');
+
+    // Check HTML elements
+    if (!form || !status || !submit) {
+      console.error('[Contact] Required HTML elements missing.');
+      return;
     }
 
-    function validate(field) {
-      const v = field.value.trim();
-      if (field.validity.valueMissing) return 'This field is required.';
-      if (field.type === 'email' && field.validity.typeMismatch) return 'Please enter a valid email address.';
-      if (field.minLength > 0 && v.length > 0 && v.length < field.minLength) return `Minimum ${field.minLength} characters required.`;
-      return '';
+    // Check EmailJS SDK
+    if (!window.emailjs) {
+      status.textContent = 'EmailJS library not loaded.';
+      status.style.color = '#ff5f56';
+
+      console.error('[Contact] EmailJS SDK not found.');
+      return;
     }
 
-    $$('input, textarea', form).forEach(f => {
-      if (f.classList.contains('hp-field')) return;
-      f.addEventListener('blur', () => setError(f, validate(f)));
-      f.addEventListener('input', () => setError(f, ''));
+    // Initialize EmailJS
+    emailjs.init({
+      publicKey: PUBLIC_KEY
     });
 
-    form.addEventListener('submit', e => {
+    console.log('[Contact] EmailJS initialized.');
+
+    // Identify invalid fields
+    form.addEventListener('invalid', function(e) {
+      console.error(
+        '[Contact] Invalid field:',
+        e.target.name,
+        e.target.validationMessage
+      );
+    }, true);
+
+    // Form submission
+    form.addEventListener('submit', async function(e) {
+
       e.preventDefault();
-      // Honeypot: silently "succeed" for bots
-      if (form.company.value) { form.reset(); return; }
 
-      let ok = true;
-      $$('input, textarea', form).forEach(f => {
-        if (f.classList.contains('hp-field')) return;
-        const msg = validate(f);
-        setError(f, msg);
-        if (msg) ok = false;
-      });
-      if (!ok) { status.textContent = '[!] Please fix the highlighted fields.'; status.style.color = '#ff5f56'; return; }
+      console.log('[Contact] Submit event detected.');
 
+      // Validate form
+      if (!form.checkValidity()) {
+
+        console.error('[Contact] Validation failed.');
+
+        form.reportValidity();
+
+        status.textContent =
+          '[!] Please check all required fields.';
+
+        status.style.color = '#ff5f56';
+
+        return;
+      }
+
+      console.log('[Contact] Validation passed.');
+
+      // Honeypot spam protection
+      const company = form.querySelector('[name="company"]');
+
+console.log(
+  '[Contact] Honeypot value:',
+  JSON.stringify(company?.value)
+);
+      // Disable button
       submit.disabled = true;
-      submit.textContent = 'Transmitting...';
-      status.style.color = 'var(--green)';
-      status.textContent = '> encrypting payload...';
+      submit.textContent = 'Sending...';
 
-      setTimeout(() => {
-        form.reset();
+      status.textContent = '> Sending your message...';
+      status.style.color = 'var(--green)';
+
+      try {
+
+        // Send email through EmailJS
+        const response = await emailjs.sendForm(
+          SERVICE_ID,
+          TEMPLATE_ID,
+          form
+        );
+
+        console.log('[Contact] EmailJS Success:', response);
+
+        if (response.status === 200) {
+
+          form.reset();
+
+          status.textContent =
+            '[OK] Message sent successfully! Thank you.';
+
+          status.style.color = 'var(--green)';
+
+          if (typeof Toast !== 'undefined') {
+            Toast.show('Message sent successfully.');
+          }
+        }
+
+      } catch (error) {
+
+        console.error('[Contact] EmailJS Error:', error);
+
+        status.textContent =
+          '[!] Failed to send: ' +
+          (error.text || error.message || 'Unknown error');
+
+        status.style.color = '#ff5f56';
+
+      } finally {
+
         submit.disabled = false;
         submit.textContent = 'Send Message';
-        status.textContent = '[OK] Message queued. Thank you — I will get back to you soon.';
-        Toast.show('Message sent successfully.');
-      }, 1200);
+
+      }
+
     });
+
+    console.log('[Contact] Submit listener attached.');
+
   }
+
   return { init };
+
 })();
+
+
 
 /* =========================================================
    10. MODAL & TOAST — honest placeholders for external links
@@ -693,3 +778,5 @@ document.addEventListener('DOMContentLoaded', () => {
   Modal.init();
   Cursor.init();
 });
+
+
