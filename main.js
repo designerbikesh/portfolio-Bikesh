@@ -377,6 +377,7 @@ const Content = (() => {
   const PROJECTS = [
     { name: 'Plus 2 Guru', cat: 'edtech', catLabel: 'EDUCATIONAL TECHNOLOGY',
       img: 'project-plus2guru1.png',
+      liveUrl: 'https://www.bikeshyadav11.com.np',
       desc: 'An educational web platform designed to help students access educational resources and information.',
       tech: ['HTML', 'CSS', 'JavaScript', 'Firebase'] },
    
@@ -384,6 +385,7 @@ const Content = (() => {
       img: 'project-schoolresult.png',
       desc: 'A digital school result portal with role-based administration, class-wise marks management, and PDF result reports.',
       tech: ['HTML', 'CSS', 'JavaScript', 'Firebase Realtime Database'] },
+      
     { name: 'Basbariya Yuwa Club Website', cat: 'community', catLabel: 'COMMUNITY TECHNOLOGY',
       img: 'project-basbariya.png',
       desc: 'An official website concept for a local youth organization featuring events, registrations, and community information.',
@@ -435,7 +437,9 @@ const Content = (() => {
         <p>${p.desc}</p>
         <div class="project-tech">${p.tech.map(t => `<span class="tech-tag">${t}</span>`).join('')}</div>
         <div class="project-actions">
-          <button class="btn btn-primary btn-sm" data-soon="Live demo of ${p.name}">Live Demo</button>
+          ${p.liveUrl
+            ? `<a class="btn btn-primary btn-sm" href="${p.liveUrl}" target="_blank" rel="noopener noreferrer">Live Visit ↗</a>`
+            : `<button class="btn btn-primary btn-sm" data-soon="Live demo of ${p.name}">Live Visit ↗</button>`}
           <button class="btn btn-outline btn-sm" data-soon="GitHub repository of ${p.name}">Repository</button>
         </div>
       </article>`).join('');
