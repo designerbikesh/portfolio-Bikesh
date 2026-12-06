@@ -753,3 +753,41 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 
+
+
+
+
+
+
+        // Disable right click
+document.addEventListener("contextmenu", function(e) {
+    e.preventDefault();
+});
+
+// Disable text selection
+document.addEventListener("selectstart", function(e) {
+    e.preventDefault();
+});
+
+// Disable image dragging
+document.addEventListener("dragstart", function(e) {
+    e.preventDefault();
+});
+
+// Disable common inspect and save shortcuts
+document.addEventListener("keydown", function(e) {
+
+    if (
+        e.key === "PrintScreen" ||
+        (e.ctrlKey && e.key.toLowerCase() === "s") ||
+        (e.ctrlKey && e.key.toLowerCase() === "u") ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(e.key.toLowerCase())) ||
+        (e.key === "F12")
+    ) {
+        e.preventDefault();
+    }
+
+});
+
+
+

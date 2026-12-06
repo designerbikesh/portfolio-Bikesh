@@ -535,3 +535,29 @@ body.cursor-hover .cursor-ring{width:52px;height:52px;opacity:.9}
   .hud-hexcode{display:none}
   .cert-item::after{display:none}
 }
+
+
+
+
+
+/* Website content protection */
+* {
+    -webkit-user-select: none !important;
+    -moz-user-select: none !important;
+    -ms-user-select: none !important;
+    user-select: none !important;
+
+    -webkit-touch-callout: none !important;
+}
+
+/* Disable image dragging */
+img {
+    -webkit-user-drag: none !important;
+    pointer-events: auto;
+}
+
+/* Disable text selection */
+body {
+    -webkit-user-select: none;
+    user-select: none;
+}
