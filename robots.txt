@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://www.bikeshkumaryadav.com.np/sitemap.xml
