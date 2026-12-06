@@ -382,11 +382,12 @@ const Content = (() => {
       tech: ['HTML', 'CSS', 'JavaScript', 'Firebase'] },
    
     { name: 'School Result Management System', cat: 'edtech', catLabel: 'EDUCATION MANAGEMENT',
-      img: 'project-schoolresult.png',
+      img: 'schoolsystem.png.png',
       desc: 'A digital school result portal with role-based administration, class-wise marks management, and PDF result reports.',
       tech: ['HTML', 'CSS', 'JavaScript', 'Firebase Realtime Database'] },
+
     { name: 'Basbariya Yuwa Club Website', cat: 'community', catLabel: 'COMMUNITY TECHNOLOGY',
-      img: 'project-basbariya.png',
+      img: 'basbariyaclub.png',
       desc: 'An official website concept for a local youth organization featuring events, registrations, and community information.',
       tech: ['HTML', 'CSS', 'JavaScript', 'Firebase'] }
   ];
