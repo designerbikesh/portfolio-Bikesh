@@ -392,9 +392,9 @@ const Content = (() => {
   ];
 
   const CERTS = [
-    { img: 'cyber.jpeg.jpeg', title: 'CYBERSECURITY FUNDAMENTALS', sub: 'Online Training Program · 2025' },
+    { img: 'cyber.jpeg.jpeg', title: 'CYBERSECURITY FUNDAMENTALS', sub: 'Online Training Program · 2026' },
     { img: 'aicertificate.jpg.jpeg', title: 'AI Promt Enginering', sub: 'AI promt enginering Basics Course · 2026' },
-    { img: 'sharemarket.jpeg.jpeg', title: 'Share Market', sub: 'Hands-on Security Lab · 2025' },
+    { img: 'sharemarket.jpeg.jpeg', title: 'Share Market', sub: 'Hands-on Security Lab · 2026' },
    
   ];
 
