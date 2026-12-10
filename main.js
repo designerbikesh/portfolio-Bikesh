@@ -367,13 +367,32 @@ const AboutScan = (() => {
    ========================================================= */
 const Content = (() => {
   const SKILLS = [
-    { icon: '</>', name: 'Web Development', skills: ['HTML', 'CSS', 'JavaScript', 'Responsive Web Design'] },
-    { icon: 'DB', name: 'Backend & Database', skills: ['Firebase', 'Firebase Authentication', 'Realtime Database', 'Firebase Storage'] },
-    { icon: '{t}', name: 'Programming & Tools', skills: ['Git', 'GitHub', 'Visual Studio Code', 'Flutter'] },
-    { icon: '#!', name: 'Cybersecurity Learning', skills: ['Cybersecurity Fundamentals', 'Network Security Fundamentals', 'Ethical Hacking Fundamentals', 'Online Security Awareness'] },
-    { icon: 'AI', name: 'Emerging Technologies', skills: ['Artificial Intelligence', 'AI Tools', 'Digital Innovation'] }
-  ];
-
+  {
+    icon: '<i class="fa-solid fa-code"></i>',
+    name: 'Web Development',
+    skills: ['HTML', 'CSS', 'JavaScript', 'Responsive Web Design']
+  },
+  {
+    icon: '<i class="fa-solid fa-database"></i>',
+    name: 'Backend & Database',
+    skills: ['Firebase', 'Firebase Authentication', 'Realtime Database', 'Firebase Storage']
+  },
+  {
+    icon: '<i class="fa-solid fa-code"></i>',
+    name: 'Programming & Tools',
+    skills: ['Git', 'GitHub', 'Visual Studio Code', 'Flutter']
+  },
+  {
+    icon: '<i class="fa-solid fa-shield-halved"></i>',
+    name: 'Cybersecurity Learning',
+    skills: ['Cybersecurity Fundamentals', 'Network Security Fundamentals', 'Ethical Hacking Fundamentals', 'Online Security Awareness']
+  },
+  {
+    icon: '<i class="fa-solid fa-microchip"></i>',
+    name: 'Emerging Technologies',
+    skills: ['Artificial Intelligence', 'AI Tools', 'Digital Innovation']
+  }
+];
   const PROJECTS = [
     { name: 'Plus 2 Guru', cat: 'edtech', catLabel: 'EDUCATIONAL TECHNOLOGY',
       img: 'project-plus2guru1.png',
