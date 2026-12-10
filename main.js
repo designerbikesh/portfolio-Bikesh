@@ -248,10 +248,11 @@ const Nav = (() => {
    ========================================================= */
 const Hero = (() => {
   const ROLES = [
-    'Aspiring Cybersecurity Enthusiast',
+    'Aspiring Software Engineer ',
     'Web Developer',
     'Technology Explorer',
     'Ethical Hacking Learner',
+    'Cybersecurity Enthusiast',
     'AI Enthusiast'
   ];
   const TERM_LINES = [
@@ -380,7 +381,7 @@ const Content = (() => {
   {
     icon: '<i class="fa-solid fa-code"></i>',
     name: 'Programming & Tools',
-    skills: ['Git', 'GitHub', 'Visual Studio Code', 'Flutter']
+    skills: ['Git', 'GitHub', 'Visual Studio Code']
   },
   {
     icon: '<i class="fa-solid fa-shield-halved"></i>',
@@ -389,9 +390,37 @@ const Content = (() => {
   },
   {
     icon: '<i class="fa-solid fa-microchip"></i>',
-    name: 'Emerging Technologies',
-    skills: ['Artificial Intelligence', 'AI Tools', 'Digital Innovation']
-  }
+    name: 'AI & Emerging Technologies',
+    skills: ['Artificial Intelligence', 'AI Promting', 'AI Tools', 'Digital Innovation']
+  },
+{
+    icon: '<i class="fa-solid fa-video"></i>',
+    name: 'Video Editing',
+    skills: ['Video Editing', 'Video Production', 'Video Transitions', 'Motion Graphics', 'Audio Editing']
+},
+{
+    icon: '<i class="fa-solid fa-image"></i>',
+    name: 'Photo Editing & Design',
+    skills: ['Photo Editing', 'Image Retouching', 'Graphic Design', 'Thumbnail Design', 'Photo Manipulation']
+},
+{
+    icon: '<i class="fa-solid fa-laptop-file"></i>',
+    name: 'Computer Knowledge',
+    skills: [
+        'Microsoft Word',
+        'Microsoft PowerPoint',
+        'Microsoft Excel',
+        'Software Installation',
+        'Windows Installation',
+        'Application Installation',
+        'Computer Troubleshooting',
+        'Internet & Email'
+    ]
+}
+
+
+
+
 ];
   const PROJECTS = [
     { name: 'Plus 2 Guru', cat: 'edtech', catLabel: 'EDUCATIONAL TECHNOLOGY',
@@ -434,7 +463,7 @@ const Content = (() => {
 
   function renderSkills() {
     $('#skillsGrid').innerHTML = SKILLS.map(s => `
-      <div class="skill-card glass reveal">
+      <div class="skill-card glass reveal ${s.name === 'Computer Knowledge' ? 'computer-knowledge' : ''}">
         <div class="skill-head">
           <div class="skill-icon">${s.icon}</div>
           <h3>${s.name}</h3>
