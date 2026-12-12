@@ -446,17 +446,16 @@ const Content = (() => {
     { img: 'sharemarket.jpeg.jpeg', title: 'Share Market', sub: 'Hands-on Security Lab · 2026' },
    
   ];
-
-  const EXPERIENCE = [
-    { num: 'LOG_01', title: 'Independent Web Development', desc: 'Building educational websites, management portals, and digital platforms.' },
-    { num: 'LOG_02', title: 'Technology & Innovation', desc: 'Exploring artificial intelligence, digital solutions, and emerging technologies.' },
-    { num: 'LOG_03', title: 'Youth Innovation', desc: 'Interest in Innovation, AI & Technology through youth engagement initiatives.' }
-  ];
-
+const EXPERIENCE = [
+    { num: '#01', title: 'Independent Web Development', desc: 'Building educational websites, management portals, and digital platforms.' },
+    { num: '#02', title: 'Technology & Innovation', desc: 'Exploring artificial intelligence, digital solutions, and emerging technologies.' },
+    { num: '#03', title: 'Youth Innovation', desc: 'Interest in Innovation, AI & Technology through youth engagement initiatives.' },
+    { num: '#04', title: 'Examination & Technical Support Assistant', desc: 'Nirmal Academy English Boarding School —Since 2024-2025, Prepared and typed examination question papers, managed printing and document formatting, assisted with examination seating plans, and provided computer-based technical and administrative support.' }
+];
   const GOALS = [
+     { title: '> software_engineering', desc: 'Become a skilled software developer and create impactful digital products.' },
     { title: '> cybersecurity', desc: 'Develop expertise in ethical hacking, penetration testing, and digital security.' },
     { title: '> artificial_intelligence', desc: 'Explore AI technologies and build intelligent applications.' },
-    { title: '> software_engineering', desc: 'Become a skilled software developer and create impactful digital products.' },
     { title: '> global_education', desc: 'Aim for world-class higher education opportunities, including MIT.' },
     { title: '> social_impact', desc: "Use technology to solve real-world problems and contribute to Nepal's digital development." }
   ];
