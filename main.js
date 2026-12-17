@@ -441,9 +441,14 @@ const Content = (() => {
   ];
 
   const CERTS = [
-    { img: 'cyber.jpeg.jpeg', title: 'CYBERSECURITY FUNDAMENTALS', sub: 'Online Training Program · 2026' },
+    { img: 'cyber.jpeg.jpeg', title: 'CYBERSECURITY FUNDAMENTALS', sub: 'Hands-on Security Lab · 2026'},
     { img: 'aicertificate.jpg.jpeg', title: 'AI Promt Enginering', sub: 'AI promt enginering Basics Course · 2026' },
-    { img: 'sharemarket.jpeg.jpeg', title: 'Share Market', sub: 'Hands-on Security Lab · 2026' },
+    { img: 'sharemarket.jpeg.jpeg', title: 'Share Market', sub: 'Physical Traning · 2026' },
+   {
+    img: 'nifdcertificate.jpg.jpeg',
+    title: 'Digital Media & Artificial Intelligence (AI) Basic Training',
+    sub: 'National Foundation for Development of Indigenous Nationalities (NFDIN) · December 4–9, 2026'
+},
    
   ];
 const EXPERIENCE = [
