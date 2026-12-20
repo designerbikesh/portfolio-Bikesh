@@ -436,6 +436,7 @@ const Content = (() => {
 
     { name: 'Basbariya Yuwa Club Website', cat: 'community', catLabel: 'COMMUNITY TECHNOLOGY',
       img: 'basbariyaclub.png',
+       liveUrl: 'https://www.bikeshyadav1.com.np',
       desc: 'An official website concept for a local youth organization featuring events, registrations, and community information.',
       tech: ['HTML', 'CSS', 'JavaScript', 'Firebase'] }
   ];
