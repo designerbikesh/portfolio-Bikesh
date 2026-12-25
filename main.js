@@ -429,7 +429,7 @@ const Content = (() => {
       desc: 'An educational web platform designed to help students access educational resources and information.',
       tech: ['HTML', 'CSS', 'JavaScript', 'Firebase'] },
    
-    { name: 'School Result Management System', cat: 'edtech', catLabel: 'EDUCATION MANAGEMENT',
+    { name: 'School Management System', cat: 'edtech', catLabel: 'EDUCATION MANAGEMENT',
       img: 'schoolsystem.png.png',
       desc: 'A digital school result portal with role-based administration, class-wise marks management, and PDF result reports.',
       tech: ['HTML', 'CSS', 'JavaScript', 'Firebase Realtime Database'] },
@@ -453,10 +453,31 @@ const Content = (() => {
    
   ];
 const EXPERIENCE = [
-    { num: '#01', title: 'Independent Web Development', desc: 'Building educational websites, management portals, and digital platforms.' },
-    { num: '#02', title: 'Technology & Innovation', desc: 'Exploring artificial intelligence, digital solutions, and emerging technologies.' },
-    { num: '#03', title: 'Youth Innovation', desc: 'Interest in Innovation, AI & Technology through youth engagement initiatives.' },
-    { num: '#04', title: 'Examination & Technical Support Assistant', desc: 'Nirmal Academy English Boarding School —Since 2024-2025, Prepared and typed examination question papers, managed printing and document formatting, assisted with examination seating plans, and provided computer-based technical and administrative support.' }
+    {
+        num: '#01',
+        title: 'Independent Web Development',
+        desc: 'Building educational websites, management portals, and digital platforms.'
+    },
+    {
+        num: '#02',
+        title: 'Technology & Innovation',
+        desc: 'Exploring artificial intelligence, digital solutions, and emerging technologies.'
+    },
+    {
+        num: '#03',
+        title: 'Youth Innovation',
+        desc: 'Interest in Innovation, AI & Technology through youth engagement initiatives.'
+    },
+    {
+        num: '#04',
+        title: 'TEDx Bhrikutimandap Volunteer',
+        desc: 'Volunteered at TEDx Bhrikutimandap, contributing to event management, guest coordination, attendee assistance, and on-site event operations while developing teamwork, communication, and organizational skills.'
+    },
+    {
+        num: '#05',
+        title: 'Examination & Technical Support Assistant',
+        desc: 'Nirmal Academy English Boarding School — Since 2024–2025. Prepared and typed examination question papers, managed printing and document formatting, assisted with examination seating plans, and provided computer-based technical and administrative support.'
+    }
 ];
   const GOALS = [
      { title: '> software_engineering', desc: 'Become a skilled software developer and create impactful digital products.' },
