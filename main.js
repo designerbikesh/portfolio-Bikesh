@@ -443,12 +443,7 @@ const Content = (() => {
 
   const CERTS = [
 
-     {
-        img: 'mindluster.jpg.png',
-        title: 'Design and Development of an Electronic Certificate Issuing Website',
-        sub:  'MindLuster · Course Completion · December 25, 2026'
-    },
-    
+  
     {
         img: 'cyber.jpeg.jpeg',
         title: 'CYBERSECURITY FUNDAMENTALS',
