@@ -367,7 +367,7 @@ const AboutScan = (() => {
    6. CONTENT RENDERERS — skills, projects, certs, experience, goals
    ========================================================= */
 const Content = (() => {
-  const SKILLS = [
+  let SKILLS = [
   {
     icon: '<i class="fa-solid fa-code"></i>',
     name: 'Web Development',
@@ -422,7 +422,7 @@ const Content = (() => {
 
 
 ];
-  const PROJECTS = [
+  let PROJECTS = [
     { name: 'Plus 2 Guru', cat: 'edtech', catLabel: 'EDUCATIONAL TECHNOLOGY',
       img: 'project-plus2guru1.png',
       liveUrl: 'https://www.bikeshyadav11.com.np',
@@ -441,18 +441,41 @@ const Content = (() => {
       tech: ['HTML', 'CSS', 'JavaScript', 'Firebase'] }
   ];
 
-  const CERTS = [
-    { img: 'cyber.jpeg.jpeg', title: 'CYBERSECURITY FUNDAMENTALS', sub: 'Hands-on Security Lab · 2026'},
-    { img: 'aicertificate.jpg.jpeg', title: 'AI Promt Enginering', sub: 'AI promt enginering Basics Course · 2026' },
-    { img: 'sharemarket.jpeg.jpeg', title: 'Share Market', sub: 'Physical Traning · 2026' },
-   {
-    img: 'nifdcertificate.jpg.jpeg',
-    title: 'Digital Media & Artificial Intelligence (AI) Basic Training',
-    sub: 'National Foundation for Development of Indigenous Nationalities (NFDIN) · December 4–9, 2026'
-},
+  let CERTS = [
+
+     {
+        img: 'mindluster.jpg.png',
+        title: 'Design and Development of an Electronic Certificate Issuing Website',
+        sub:  'MindLuster · Course Completion · December 25, 2026'
+    },
+    
+    {
+        img: 'cyber.jpeg.jpeg',
+        title: 'CYBERSECURITY FUNDAMENTALS',
+        sub: 'Hands-on Security Lab · 2026'
+    },
+    {
+        img: 'aicertificate.jpg.jpeg',
+        title: 'AI Prompt Engineering',
+        sub: 'AI Prompt Engineering Basics Course · 2026'
+    },
+    {
+        img: 'sharemarket.jpeg.jpeg',
+        title: 'Share Market',
+        sub: 'Physical Training · 2026'
+    },
+    {
+        img: 'nifdcertificate.jpg.jpeg',
+        title: 'Digital Media & Artificial Intelligence (AI) Basic Training',
+        sub: 'National Foundation for Development of Indigenous Nationalities (NFDIN) · December 4–9, 2026'
+    },
+       
+
+    
+];
    
-  ];
-const EXPERIENCE = [
+
+let EXPERIENCE = [
     {
         num: '#01',
         title: 'Independent Web Development',
@@ -479,7 +502,7 @@ const EXPERIENCE = [
         desc: 'Nirmal Academy English Boarding School — Since 2024–2025. Prepared and typed examination question papers, managed printing and document formatting, assisted with examination seating plans, and provided computer-based technical and administrative support.'
     }
 ];
-  const GOALS = [
+  let GOALS = [
      { title: '> software_engineering', desc: 'Become a skilled software developer and create impactful digital products.' },
     { title: '> cybersecurity', desc: 'Develop expertise in ethical hacking, penetration testing, and digital security.' },
     { title: '> artificial_intelligence', desc: 'Explore AI technologies and build intelligent applications.' },
@@ -559,7 +582,39 @@ const EXPERIENCE = [
       </div>`).join('');
   }
 
-  function init() { renderSkills(); renderProjects(); renderCerts(); renderExperience(); renderGoals(); }
+  async function init() {
+    try {
+      if (window.supabase && window.PORTFOLIO_SUPABASE) {
+        const client = window.supabase.createClient(window.PORTFOLIO_SUPABASE.url, window.PORTFOLIO_SUPABASE.key);
+        const { data } = await client.from('site_content').select('*').order('sort_order');
+        if (data && data.length) {
+          const grouped = Object.groupBy ? Object.groupBy(data, x => x.section) : data.reduce((a,x)=>((a[x.section]??=[]).push(x),a),{});
+          const read = (section, fallback) => (grouped[section] || []).map(row => ({...row.content, title: row.title}));
+          if (grouped.skills) SKILLS = read('skills', SKILLS);
+          if (grouped.projects) PROJECTS = read('projects', PROJECTS);
+          if (grouped.certifications) CERTS = read('certifications', CERTS);
+          if (grouped.experience) EXPERIENCE = read('experience', EXPERIENCE);
+          if (grouped.goals) GOALS = read('goals', GOALS);
+          const about = grouped.about && grouped.about[0]?.content;
+          if (about) {
+            const desc = document.querySelector('.about-text'); if (desc && about.description) desc.textContent = about.description;
+            const quote = document.querySelector('.about-quote'); if (quote && about.quote) quote.textContent = about.quote;
+            const photo = $('#aboutPhoto'); if (photo && about.image) photo.src = about.image;
+          }
+          const home = grouped.home && grouped.home[0]?.content;
+          if (home) {
+            const name = document.querySelector('.hero-name'); if (name && home.name) { name.textContent = home.name; name.dataset.text = home.name; }
+            const desc = document.querySelector('.hero-desc'); if (desc && home.description) desc.textContent = home.description;
+          }
+          if (grouped.education) {
+            const timeline = document.querySelector('#education .timeline');
+            if (timeline) timeline.innerHTML = read('education', []).map(e => `<div class="timeline-item reveal"><div class="timeline-marker"></div><div class="timeline-card glass"><span class="timeline-year mono">${e.year||''}</span><span class="timeline-year mono">${e.status||''}</span><h3>${e.title||''}</h3><p class="timeline-inst">${e.institution||''}</p><p class="timeline-result">${e.result||''}</p></div></div>`).join('');
+          }
+        }
+      }
+    } catch (err) { console.warn('Portfolio CMS content unavailable; showing built-in content.', err); }
+    renderSkills(); renderProjects(); renderCerts(); renderExperience(); renderGoals();
+  }
   return { init };
 })();
 
@@ -674,13 +729,16 @@ const Contact = (() => {
       status.style.color = 'var(--green)';
       status.textContent = '> encrypting payload...';
 
-      setTimeout(() => {
-        form.reset();
-        submit.disabled = false;
-        submit.textContent = 'Send Message';
-        status.textContent = '[OK] Message queued. Thank you — I will get back to you soon.';
-        Toast.show('Message sent successfully.');
-      }, 1200);
+      (async () => {
+        try {
+          if (!window.supabase || !window.PORTFOLIO_SUPABASE) throw new Error('Contact service is unavailable.');
+          const client = window.supabase.createClient(window.PORTFOLIO_SUPABASE.url, window.PORTFOLIO_SUPABASE.key);
+          const { error } = await client.from('contact_messages').insert({name:$('#cName').value.trim(),email:$('#cEmail').value.trim(),subject:$('#cSubject').value.trim(),message:$('#cMessage').value.trim()});
+          if (error) throw error;
+          form.reset(); status.textContent = '[OK] Message delivered. Thank you — I will get back to you soon.'; Toast.show('Message sent successfully.');
+        } catch (err) { status.textContent = '[!] Message could not be sent. Please try again later.'; status.style.color = '#ff5f56'; console.error(err); }
+        finally { submit.disabled = false; submit.textContent = 'Send Message'; }
+      })();
     });
   }
   return { init };
