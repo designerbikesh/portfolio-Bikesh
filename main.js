@@ -405,7 +405,7 @@ const Content = (() => {
 },
 {
     icon: '<i class="fa-solid fa-laptop-file"></i>',
-    name: 'Computer Knowledge',
+    name: 'Computer Skills',
     skills: [
         'Microsoft Word',
         'Microsoft PowerPoint',
